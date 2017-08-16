@@ -11,4 +11,4 @@ Ribbon2 is a new generation news messaging system based on old Ribbon System. It
 ### Tech stack
 System based on Spark Java (REST API provider), Vertx.io (event bus and STOMP server and client) and ORM.
 
-Source code of Ribbon2 system distributed under terms of the GNU GPLv3 license.
+Source code of Ribbon2 system distributed under terms of the GNU LGPLv3 license.
