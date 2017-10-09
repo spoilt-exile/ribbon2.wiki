@@ -76,8 +76,8 @@ Normal result: complete tree of directories on server:
 Errors: `AUTH_FORBIDDEN` if user were not log in.
 
 #### Get single directory
-Method: `GET {apiUrl}/directory/fullName`
-Params: `$fullName` - full name (path) of directory (e.g. System.Test)
+Method: `GET {apiUrl}/directory?path={path}`
+Params: `{path}` - full name (path) of directory (e.g. System.Test)
 Normal result:
 ```
 {
@@ -120,8 +120,8 @@ Request:
 Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have permission to create directory.
 
 #### Delete directory
-Method: `DELETE {apiUrl}/directory/$fullName`
-Params: `$fullName` - full name (path) of directory (e.g. System.Test)
+Method: `DELETE {apiUrl}/directory?path={path}`
+Params: `{path}` - full name (path) of directory (e.g. System.Test)
 Normal result: see generic responce above;
 Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have permission to create directory, `DIRECTORY_IS_NOT_EMPTY` if directory contains some messages, `NOT_FOUND` if there is no directory with specified path.
 
@@ -129,11 +129,11 @@ Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn'
 
 #### Post message
 
-Method: `POST {api/message}`
+Method: `POST {apiUrl}/message`
 Multipart request: `head` with general message info, `body` for message body;
 Head:
 ```
-    "previousIndex": "0000000002",
+    "parentId": "22317",
     "directories": ["System.Test"],
     "header": "Test message",
     "tags": ["test", "message", "system"],
@@ -148,18 +148,6 @@ Head:
             "type": "URGENT",
             "value": "true"
         }
-    ],
-    "attachments": [
-        {
-            "fileName": "1.jpg",
-            "mimeType": "image/jpeg",
-            "part": "1_jpeg"
-        },
-        {
-            "fileName": "resolution.docx",
-            "mimeType": "application/octet-stream",
-            "part": "resolution_docx"
-        }
     ]
 ```
 Response: same message structure with initiated `index`, `date` and `previousAuthor` fields (if `previousIndex` were specified).
@@ -171,17 +159,14 @@ Same as posting but need to specify `index` field in request. Body and attachmen
 
 #### Get message
 
-Method: `{apiUrl}/message/$index?body=true&attachment=$hash`
-Params: 
- * `$index` where index is id of message;
- * `body=true` - enables retrieving of message body;
- * `attachment=$hash` - retrieving message attachment with specified hash;
-Response: if `body=true` parameter was not specified system will return only json descriptor of message, if body parameter active system will return content of the message with corresponded content type. In last case if attachment param specified system will return attachment.
+Method: `{apiUrl}/message?id={id}`
+Params: `{id}` where index is id of message;
+Response: news message with body;
 Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have access at least for one of the specified directories, `NOT_FOUND` if message were deleted or else.
 
 #### Delete message
 
-Method: `DELETE {apiUrl}/message/$index`
-Params: `$index` where index is id of message;
+Method: `DELETE {apiUrl}/message/{id}`
+Params: `$id` where index is id of message;
 Normal result: generic response with header of deleted message;
 Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have access at least for one of the specified directories, `NOT_FOUND` if message were deleted or else.
