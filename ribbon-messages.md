@@ -19,8 +19,8 @@
 |`DELETE api/directory?path={path}`|`Ribbon.Directory.Delete`|Deletes directory for messages|`MESSAGE`|`Ribbon.Notification.DirectoryDeleted`|
 |`GET api/directory/tree`|`Ribbon.Directory.GetTree`|Get all directories in tree format|`MESSAGE`|-|
 |`GET api/directory?path={path}`|`Ribbon.Directory.GetByName`|Get directory by path|`MESSAGE`|-|
-|`POST api/message`|`Ribbon.Message.Post`|Post message on specefied directories|`MESSAGE`|`Ribbon.Notification.MessagePosted`|
-|`PUT api/message`|`Ribbon.Message.Edit`|Edit existing message|`MESSAGE`|`Ribbon.Notification.MessageEdited`|
-|`DELETE api/message?id={id}`|`Ribbon.Message.Delete`|Deletes message|`MESSAGE`|`Ribbon.Notification.MessageDeleted`|
+|`POST api/message`|`Ribbon.Message.Post`|Post message on specefied directories|`MESSAGE`|`Ribbon.Notification.MessagePosted`, `Ribbon.Stroke.MessagePosted`|
+|`PUT api/message`|`Ribbon.Message.Edit`|Edit existing message|`MESSAGE`|`Ribbon.Notification.MessageEdited`, `Ribbon.Stroke.MessageEdited`|
+|`DELETE api/message?id={id}`|`Ribbon.Message.Delete`|Deletes message|`MESSAGE`|`Ribbon.Notification.MessageDeleted`, `Ribbon.Stroke.MessageDeleted`|
 |`GET api/message?page={page}&size={size}`|`Ribbon.Message.GetPaged`|Get certain page of messages with specified size.|`MESSAGE`|-|
 |`GET api/message?id={id}`|`Ribbon.Message.GetById`|Get message by id|`MESSAGE`|-|
