@@ -5,5 +5,14 @@
 |`POST /auth`|-|User authentication|`GATEWAY`||
 |`GET /api/account`|-|Get user|`GATEWAY`||
 |`POST /api/user`|-|Create user|`GATEWAY`|`Ribbon.Global.Notification.UserCreated`|
-|`PUT /api/user`|-|Update user|`GATEWAY`|`Ribbon.Global.Notification.UserUpdated`|
+|`PUT /api/user/:id`|-|Update user|`GATEWAY`|`Ribbon.Global.Notification.UserUpdated`|
 |`DELETE /api/user`|-|Delete user|`GATEWAY`|`Ribbon.Global.Notification.UserDeleted`|
+|`POST /api/group`|-|Create group|`GATEWAY`|`Ribbon.Global.Notification.GroupCreated`|
+|`PUT /api/group`|-|Update group|`GATEWAY`|`Ribbon.Global.Notification.GroupUpdated`|
+|`DELETE /api/group/:id`|-|Delete group|`GATEWAY`|`Ribbon.Global.Notification.GroupDeleted`|
+|`POST /api/directory`|`Ribbon.Global.CreateDirectory`|Create directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryCreated`|
+|`PUT /api/directory`|`Ribbon.Global.UpdateDirectory`|Update directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryUpdated`|
+|`DELETE /api/directory/:id`|`Ribbon.Global.DeleteDirectory`|Delete directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryDeleted`|
+|`POST /api/message`|`Ribbon.Global.CreateMessage`|Create message|`DIRECTORY`|`Ribbon.Global.Notification.MessageCreated`|
+|`PUT /api/message`|`Ribbon.Global.UpdateMessage`|Update message|`DIRECTORY`|`Ribbon.Global.Notification.MessageUpdated`|
+|`DELETE /api/message/:id`|`Ribbon.Global.DeleteMessage`|Delete message|`DIRECTORY`|`Ribbon.Global.Notification.MessageDeleted`|
