@@ -12,7 +12,8 @@
 |`DELETE /api/group/:id`|-|Delete group|`GATEWAY`|`Ribbon.Global.Notification.GroupDeleted`|
 |`POST /api/directory`|`Ribbon.Global.CreateDirectory`|Create directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryCreated`|
 |`PUT /api/directory`|`Ribbon.Global.UpdateDirectory`|Update directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryUpdated`|
-|`DELETE /api/directory/:id`|`Ribbon.Global.DeleteDirectory`|Delete directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryDeleted`|
+|`DELETE /api/directory/:path`|`Ribbon.Global.DeleteDirectory`|Delete directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryDeleted`|
+|`POST /api/directory/access/:path`|`Ribbon.Global.EditDirectoryAccess`|Edit directory access for user/groups|`DIRECTORY`|-|
 |`POST /api/message`|`Ribbon.Global.CreateMessage`|Create message|`DIRECTORY`|`Ribbon.Global.Notification.MessageCreated`|
 |`PUT /api/message`|`Ribbon.Global.UpdateMessage`|Update message|`DIRECTORY`|`Ribbon.Global.Notification.MessageUpdated`|
 |`DELETE /api/message/:id`|`Ribbon.Global.DeleteMessage`|Delete message|`DIRECTORY`|`Ribbon.Global.Notification.MessageDeleted`|
