@@ -2,8 +2,8 @@
 
 | URL | Call topic | Description | Module | Notification topic |
 |-----|------------|-------------|--------|--------------------|
-|`POST /auth`|-|User authentication|`GATEWAY`||
-|`GET /api/account`|-|Get user|`GATEWAY`||
+|`POST /auth`|-|User authentication|`GATEWAY`|-|
+|`GET /api/account`|-|Get user|`GATEWAY`|-|
 |`POST /api/user`|-|Create user|`GATEWAY`|`Ribbon.Global.Notification.UserCreated`|
 |`PUT /api/user/:id`|-|Update user|`GATEWAY`|`Ribbon.Global.Notification.UserUpdated`|
 |`DELETE /api/user`|-|Delete user|`GATEWAY`|`Ribbon.Global.Notification.UserDeleted`|
@@ -14,6 +14,7 @@
 |`PUT /api/directory`|`Ribbon.Global.UpdateDirectory`|Update directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryUpdated`|
 |`DELETE /api/directory/:path`|`Ribbon.Global.DeleteDirectory`|Delete directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryDeleted`|
 |`POST /api/directory/access/:path`|`Ribbon.Global.EditDirectoryAccess`|Edit directory access for user/groups|`DIRECTORY`|-|
-|`POST /api/message`|`Ribbon.Global.CreateMessage`|Create message|`DIRECTORY`|`Ribbon.Global.Notification.MessageCreated`|
-|`PUT /api/message`|`Ribbon.Global.UpdateMessage`|Update message|`DIRECTORY`|`Ribbon.Global.Notification.MessageUpdated`|
-|`DELETE /api/message/:id`|`Ribbon.Global.DeleteMessage`|Delete message|`DIRECTORY`|`Ribbon.Global.Notification.MessageDeleted`|
+|-|`Ribbon.Global.InitPermissions`|Init permissions for directories from other units|`DIRECTORY`|-|
+|`POST /api/message`|`Ribbon.Global.CreateMessage`|Create message|`MESSAGE`|`Ribbon.Global.Notification.MessageCreated`|
+|`PUT /api/message`|`Ribbon.Global.UpdateMessage`|Update message|`MESSAGE`|`Ribbon.Global.Notification.MessageUpdated`|
+|`DELETE /api/message/:id`|`Ribbon.Global.DeleteMessage`|Delete message|`MESSAGE`|`Ribbon.Global.Notification.MessageDeleted`|
