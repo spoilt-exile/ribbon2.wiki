@@ -1,13 +1,12 @@
 Ribbon2 is a new generation news messaging system based on old Ribbon System. It delivers similar concepts with completely new tech stack and features.
 
 ### Key features compared to old Ribbon:
-1. Message content type doesn't limited to plain text;
-1. Message versioning;
-1. Message attachments like photos, docs and else;
-1. Support of SQL databases;
-1. Independent infrastructure for import or export messages;
-1. Ability to subscribe on notifications from the system;
-1. Still not so demanding for hardware or memory;
+* Docker support;
+* High scability;
+* Secure auth;
+* Ability to create tree of directories for messages with transparent access control;
+* Ability to post/edit/delete message in several directories;
+* Open API;
 
 ### Tech stack
 System based on Spark Java (REST API provider) and other libs.
