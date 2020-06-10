@@ -1,5 +1,3 @@
-# Ribbon2 REST API
-
 ## General
 
 By default API returns status code and some response.
