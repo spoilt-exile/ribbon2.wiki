@@ -8,6 +8,10 @@ Ribbon2 is a new generation news messaging system based on old Ribbon System. It
 * Ability to post/edit/delete message in several directories;
 * Open API;
 
+### Pages
+ * [Ribbon2 REST API](Ribbon2-REST-API)
+ * [System chart of message flow](System-API-to-message-chart)
+
 ### Tech stack
 System based on Spark Java (REST API provider) and other libs.
 
