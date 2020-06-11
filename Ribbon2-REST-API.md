@@ -194,7 +194,7 @@ Response: same payload with initiated `id` and `name`.
 
 **Operation: edit directory.**  
 Method: `PUT /api/direcotry`  
-Restrictions: user should have permission `canEditDir` on current directory.  
+Restrictions: user should have permission `canUpdateDir` on current directory.  
 Payload: 
 ```
 {
@@ -205,8 +205,7 @@ Payload:
 }
 ```
 Response: same payload.  
-Hint: in fact only `description` field can be updated.  
-Restrictions: user should have permission `canEditDir` on current directory.  
+Hint: in fact only `description` field can be updated.   
 Errors: `DIRECTORY_NOT_FOUND` if specified incorrect full name.
 
 **Operation: delete group.**  
@@ -265,11 +264,82 @@ Method: `GET /api/direcotry`
 Params: see query params for paginated API above.  
 Response: see example of response above.
 
-**Operation: get directory by id.**  
+**Operation: get directory by path.**  
 Method: `GET /api/direcotry/:path`  
 Path varialbes: `:path` as full name of directory to delete.  
 Response: see example of group model above.  
-Errors: `DIRECTORY_NOT_FOUND` if specified incorrect id.
+Errors: `DIRECTORY_NOT_FOUND` if specified incorrect path.
 
 ## Messaging
 
+**Operation: create message.**  
+Method: `POST /api/message`  
+Restrictions: user should have permission `canCreateMessage` on current directory.  
+Payload: 
+```
+{
+    "directories": ["System.Test"],
+    "header": "New message",
+    "content": "This is a new message",
+    "tags": ["test", "message", "findme"]
+}
+```
+Hint: message can be added to several directories. For each of specified directory permission check will be performed.  
+Hint: parent message can be specified by `parentUid` field value. Specified UID will be checked.  
+Response:
+```
+{
+    "id": 104,
+    "uid": "b6dca352-184c-4afe-837f-8d33138d84e8",
+    "createdBy": "user",
+    "created": "2020-06-11T06:11:22Z",
+    "directories": ["System.Test", "Edit.Tranlation"],
+    "header": "New message",
+    "content": "This is a new message",
+    "tags": ["test", "message", "findme"]
+}
+```
+Errors: 
+ - `DIRECTORY_NOT_FOUND` - incorrect directory specified;
+ - `MESSAGE_DIRECORIES_REQUIRED` - directories array is empty;
+
+**Operation: edit message.**  
+Method: `PUT /api/message`  
+Restrictions: user should have permission `canUpdateMessage` on current directory.  
+Payload: 
+```
+{
+    "id": 104,
+    "uid": "b6dca352-184c-4afe-837f-8d33138d84e8",
+    "createdBy": "user",
+    "created": "2020-06-11T06:11:22Z",
+    "directories": ["System.Test"],
+    "header": "New message",
+    "content": "This is a new message\nAdded to translation team.",
+    "tags": ["test", "message", "findme", "transl"]
+}
+```
+Response: same payload with initiated `updated` and `updatedBy` fields.  
+Hint: among all fields only following can be changed: `content`, `header`, `directories` and `tags`.  
+Errors: 
+ - `MESSAGE_NOT_FOUND` - incorrect message uid specified;
+ - `DIRECTORY_NOT_FOUND` - incorrect directory specified;
+ - `MESSAGE_DIRECORIES_REQUIRED` - directories array is empty;
+
+**Operation: delete message.**  
+Method: `DELETE /api/message/:uid`  
+Path varialbes: `:uid` as uid of message to delete.  
+Restrictions: user should have permission `canDeleteMessage` on current directory.  
+Response: raw status code 200.  
+Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid.
+
+**Operation: get messages page.**  
+Method: `GET /api/message`  
+Params: see query params for paginated API above.  
+Response: see example of response above.
+
+**Operation: get message by uid.**  
+Method: `GET /api/message/:uid`  
+Path varialbes: `:uid` as uid of message to delete.  
+Response: see example of group model above.  
+Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid.
