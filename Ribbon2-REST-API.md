@@ -130,8 +130,7 @@ Response: see example of response above.
 
 **Operation: get user by id.**  
 Method: `GET /api/user/:id`  
-Path varialbes: `:id` as id of user to get.  
-Params: see query params for paginated API above.  
+Path varialbes: `:id` as id of user to get.   
 Response: see example of user model above.  
 Errors: `USER_NOT_FOUND` if specified incorrect id.
 
@@ -175,127 +174,102 @@ Response: see example of response above.
 **Operation: get group by id.**  
 Method: `GET /api/group/:id`  
 Path varialbes: `:id` as id of group to get.  
-Params: see query params for paginated API above.  
 Response: see example of group model above.  
 Errors: `GROUP_NOT_FOUND` if specified incorrect id.
 
 ## Directories
 
-#### Get directories
-Method: `GET {apiUrl}/directory/tree`
-Normal result: complete tree of directories on server:
+**Operation: create directory.**  
+Method: `POST /api/directory`  
+Restrictions: user should have permission `canCreateDir` on parent directory.  
+Payload: 
+```
+{
+    "fullName": "System.Test",
+    "description": "Test directory"
+}
+```
+Hint: system will create all parent directories if they doesn't exist. In this case permission check will be performed on last esisting directory in path.  
+Response: same payload with initiated `id` and `name`.
+
+**Operation: edit directory.**  
+Method: `PUT /api/direcotry`  
+Restrictions: user should have permission `canEditDir` on current directory.  
+Payload: 
+```
+{
+    "id": "102"
+    "name": "Test",
+    "fullName": "System.Test",
+    "description": "Test directory, new description"
+}
+```
+Response: same payload.  
+Hint: in fact only `description` field can be updated.  
+Restrictions: user should have permission `canEditDir` on current directory.  
+Errors: `DIRECTORY_NOT_FOUND` if specified incorrect full name.
+
+**Operation: delete group.**  
+Method: `DELETE /api/direcotry/:path`  
+Path varialbes: `:path` as full name of directory to delete.  
+Restrictions: user should have permission `canDeleteDir` on current directory.  
+Response: raw status code 200.  
+Errors: `DIRECTORY_NOT_FOUND` if specified incorrect path.
+
+**Operation: edit directory access.**
+Method: `POST /api/directory/access/:path`  
+Path varialbes: `:path` as full name of directory to edit.  
+Restrictions: user should have permission `canEditAccessDir` on current directory.  
+Payload:
 ```
 [
-    {
-        "name": "System",
-        "fullName": "System",
-        "description": "System post directory",
-        "languages": ["EN", "RU"]
-        "children": [
-            {
-                "name": "Test",
-                "fullName": "System.Test",
-                "description": "Post testing directory",
-                "languages": ["EN", "RU", "UA"]
-            }
-        ]
-    }
+   {
+      "name": "user",
+      "type": "USER",
+      "permissions": [
+         "canCreateDir": true,
+         "canUpdateDir": true,
+         "canDeleteDir": false
+      ]
+   },
+   {
+      "name": "UserGroup",
+      "type": "GROUP",
+      "permissions": [
+         "canCreateDir": true,
+         "canUpdateDir": false,
+         "canDeleteDir": false
+      ]
+   },
+   {
+      "name": null,
+      "type": "ALL",
+      "permissions": [
+         "canCreateDir": false,
+         "canUpdateDir": false,
+         "canDeleteDir": false
+      ]
+   }
 ]
 ```
-Errors: `AUTH_FORBIDDEN` if user were not log in.
+Response: raw status code 200.  
+Errors: 
+ - `DIRECTORY_NOT_FOUND` - specified incorrect path;
+ - `USER_NOT_FOUND` - specified user not present;
+ - `GROUP_NOT_FOUND` - specified group not present;
+ - `PERMISSION_NOT_FOUND` - specified permission not present;
+ - `PERMISSION_VALIDATION_FAILED` - input data of request is incorrect;
 
-#### Get single directory
-Method: `GET {apiUrl}/directory?path={path}`
-Params: `{path}` - full name (path) of directory (e.g. System.Test)
-Normal result:
-```
-{
-    "name": "System",
-    "fullName": "System",
-    "description": "System post directory",
-    "languages": ["EN", "RU"],
-    "accessEntries": [
-        {
-            "key": "User1",
-            "groupPermission": false,
-            "permissionDescriptor": [true, false, false]
-        },
-        {
-            "key": "Group1",
-            "groupPermission": true,
-            "permissionDescriptor": [true, true, false]
-        },
-        {
-            "key": "ALL",
-            "groupPermission": true,
-            "permissionDescriptor": [false, false, false]
-        }
-    ]
-}
-```
-Errors: `AUTH_FORBIDDEN` if user were not log in, `NOT_FOUND` if there is no directory with specified path.`
+**Operation: get directories page.**  
+Method: `GET /api/direcotry`  
+Params: see query params for paginated API above.  
+Response: see example of response above.
 
-#### Create/update directory
-Method: `POST/PUT {apiUrl}/directory`
-Request:
-```
-{
-    "fullName": "System.Test.New",
-    "description": "System post directory",
-    "languages": ["EN", "RU"],
-    "accessEntries": [...]
-}
-```
-Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have permission to create directory.
+**Operation: get directory by id.**  
+Method: `GET /api/direcotry/:path`  
+Path varialbes: `:path` as full name of directory to delete.  
+Response: see example of group model above.  
+Errors: `DIRECTORY_NOT_FOUND` if specified incorrect id.
 
-#### Delete directory
-Method: `DELETE {apiUrl}/directory?path={path}`
-Params: `{path}` - full name (path) of directory (e.g. System.Test)
-Normal result: see generic responce above;
-Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have permission to create directory, `DIRECTORY_IS_NOT_EMPTY` if directory contains some messages, `NOT_FOUND` if there is no directory with specified path.
+## Messaging
 
-### Messaging
-
-#### Post message
-
-Method: `POST {apiUrl}/message`
-Multipart request: `head` with general message info, `body` for message body;
-Head:
-```
-    "parentId": "22317",
-    "directories": ["System.Test"],
-    "header": "Test message",
-    "tags": ["test", "message", "system"],
-    "language": "EN",
-    "mimeType": "text/plain"
-    "properties": [
-        {
-            "type": "COPYRIGHT",
-            "value": "AP"
-        },
-        {
-            "type": "URGENT",
-            "value": "true"
-        }
-    ]
-```
-Response: same message structure with initiated `index`, `date` and `previousAuthor` fields (if `previousIndex` were specified).
-Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have access at least for one of the specified directories.
-
-#### Edit message
-
-Same as posting but need to specify `index` field in request. Body and attachment also would be edited.
-
-#### Get message
-
-Method: `{apiUrl}/message?id={id}`
-Params: `{id}` where index is id of message;
-Response: news message with body;
-Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have access at least for one of the specified directories, `NOT_FOUND` if message were deleted or else.
-
-#### Delete message
-
-Method: `DELETE {apiUrl}/message/{id}`
-Params: `$id` where index is id of message;
-Normal result: generic response with header of deleted message;
-Errors: `AUTH_FORBIDDEN` if user were not log in, `ACCESS_DENIED` if user doesn't have access at least for one of the specified directories, `NOT_FOUND` if message were deleted or else.
