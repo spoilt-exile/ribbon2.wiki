@@ -1,4 +1,6 @@
-# Ribbon system API/message table
+# System API to message chart
+
+Following table displays connection between REST API calls and internal message flow between modules. Each call can invoke certain module by message. Certain calls can produce notification messages in system. Inter module messages can be invoked without direct REST call so they listed without URL.
 
 | URL | Call topic | Description | Module | Notification topic |
 |-----|------------|-------------|--------|--------------------|
@@ -13,7 +15,7 @@
 |`PUT /api/group`|-|Update group|`GATEWAY`|`Ribbon.Global.Notification.GroupUpdated`|
 |`DELETE /api/group/:id`|-|Delete group|`GATEWAY`|`Ribbon.Global.Notification.GroupDeleted`|
 |`GET /api/group`|-|Get groups|`GATEWAY`|-|
-|`GET /api/user/:id`|-|Get group by id|`GATEWAY`|-|
+|`GET /api/group/:id`|-|Get group by id|`GATEWAY`|-|
 |`POST /api/directory`|`Ribbon.Global.CreateDirectory`|Create directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryCreated`|
 |`PUT /api/directory`|`Ribbon.Global.UpdateDirectory`|Update directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryUpdated`|
 |`DELETE /api/directory/:path`|`Ribbon.Global.DeleteDirectory`|Delete directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryDeleted`|
@@ -27,3 +29,28 @@
 |`DELETE /api/message/:uid`|`Ribbon.Global.DeleteMessage`|Delete message|`MESSAGE`|`Ribbon.Global.Notification.MessageDeleted`|
 |`GET /api/message`|`Ribbon.Global.GetMessageAll`|Get messages paged (without content)|`MESSAGE`|-|
 |`GET /api/message`|`Ribbon.Global.GetMessageByUid`|Get message by uid|`MESSAGE`|-|
+
+# Notification chart
+
+Following table displays which module process which notification.
+
+| Notification topic | Processing module | Description |
+|--------------------|--------------------|-------------|
+|`Ribbon.Global.Notification.UserCreated`|`DIRECTORY`|Sync user data|
+|`Ribbon.Global.Notification.UserUpdated`|`DIRECTORY`|Sync user data|
+|`Ribbon.Global.Notification.UserDeleted`|`DIRECTORY`|Sync user data|
+|`Ribbon.Global.Notification.GroupCreated`|`DIRECTORY`|Sync group data|
+|`Ribbon.Global.Notification.GroupUpdated`|`DIRECTORY`|Sync group data|
+|`Ribbon.Global.Notification.GroupDeleted`|`DIRECTORY`|Sync group data|
+|`Ribbon.Global.Notification.DirectoryCreated`|`MESSAGE`|Sync directory data|
+|`Ribbon.Global.Notification.DirectoryUpdated`|`MESSAGE`|Sync directory data|
+|`Ribbon.Global.Notification.DirectoryDeleted`|`MESSAGE`|Sync directory data|
+
+# Sub-call chart
+
+Certain modules can invoke inter module call. Each inter module activity listed in following table.
+
+| Source module | Call topic | Mode | Destination module | Description |
+|---------------|------------|------|--------------------|-------------|
+|`MESSAGE`|`Ribbon.Global.InitPermissions`|Async|`DIRECTORY`|Init messages permissions on directories module|
+|`MESSAGE`|`Ribbon.Global.CheckDirectoryAccess`|Sync|`DIRECTORY`|Checking access by permission on directories|
