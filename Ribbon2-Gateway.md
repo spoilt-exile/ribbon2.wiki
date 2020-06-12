@@ -1,6 +1,8 @@
 ## General
 
-Gateway module serves as frontend for REST API methods. It also perform authentication of requests and calls underlying modules during request. Users, their passwords and groups contains in gateway db.
+Gateway module serves as frontend for REST API methods. It also perform authentication of requests and calls underlying modules during request. Users, their passwords and groups contains in gateway db. 
+
+Gateway by now is only central node for messages.
 
 ## Configuration
 
@@ -41,4 +43,4 @@ Setting for database can be overriden by environment variables: `DB_JDBC_URL`, `
 
 Gateway can be started like normal Java application or in Docker image. Project contains ready-to-use Dockerfile.
 
-During startup gateway will created two users (`root` and `user`) and two groups (`Admins` and `Users`). By default password for new users equals their login. 
+During startup gateway will create two users (`root` and `user`) and two groups (`Admins` and `Users`). By default password for new users equals their login. For each new user and group notification will be released in bus.
