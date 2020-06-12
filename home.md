@@ -9,6 +9,7 @@ Ribbon2 is a new generation news messaging system based on old Ribbon System. It
 * Open API;
 
 ### Pages
+ * [Gateway module](Ribbon2-Gateway)
  * [Ribbon2 REST API](Ribbon2-REST-API)
  * [System chart of message flow](System-API-to-message-chart)
 
