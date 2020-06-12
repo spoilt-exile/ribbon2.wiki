@@ -2,6 +2,8 @@
 
 Directory module serves as holder of directories and related data. It also autorize any operation on directories by permissions. Module hasn't any REST API method it only relies on message bus.
 
+Directory keeps it's own copy of user/group structure for validating access control lists and for checking permissions.
+
 ## Configuration
 
 Example:
