@@ -1,0 +1,32 @@
+## Concept
+
+Allow mark any message by property with type. This type describes on itself purpose and logic of the property. Some of them will be used in logic of the system and most of them just for additional information.
+
+## Structure
+
+Property data structure:
+```java
+{
+   "type": "MARK",
+   "createdBy": "user",
+   "created": "2020-06-06T00:00:00Z",
+   "content": "User noted this message"
+}
+```
+
+Content of the property can be any string or even serialized json.
+
+Proposed types of the properties:
+ - `URGENT` - property with null content for urgent messages;
+ - `MARK` - user marking on message;
+ - `EMBARGO` - property with null contnet for messages which shouldn't be exported from the system;
+ - `COPYRIGHT` - property with description of copyright for the message;
+ - `RELOCATED` - property contains old directory which was deleted and message has to be relocated;
+ - `IMPORTED` - property contains name of import scheme which imported this message;
+ - `EXPORTED` - property contains name of export schame which exported this message;
+
+## Workflow
+
+Message properties is not a part of the message content. So system will provide call topic `Ribbon.Global.AddMessageProperty` which will not trigger update notification.
+
+Properties also can edited on message update but in this case notification will be sent anyway.
