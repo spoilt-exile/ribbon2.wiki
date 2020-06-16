@@ -30,3 +30,16 @@ Proposed types of the properties:
 Message properties is not a part of the message content. So system will provide call topic `Ribbon.Global.AddMessageProperty` which will not trigger update notification.
 
 Properties also can edited on message update but in this case notification will be sent anyway.
+
+## Register
+
+All message properties type should be registered on message module by topic `Ribbon.Property.Register` with folowing payload:
+```java
+{
+   "type": "IMPORTED",
+   "description": "Imported message by scheme",
+   "tag": "import"
+}
+```
+
+Tag in payload represent type of module.
