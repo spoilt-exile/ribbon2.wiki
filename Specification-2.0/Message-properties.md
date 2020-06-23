@@ -1,3 +1,6 @@
+## Changes
+ - (2020-23-06) Update of structure, add details about security;
+
 ## Concept
 
 Allow mark any message by property with type. This type describes on itself purpose and logic of the property. Some of them will be used in logic of the system and most of them just for additional information.
@@ -27,7 +30,7 @@ Proposed types of the properties:
 
 ## Workflow
 
-Message properties is not a part of the message content. So system will provide call topic `Ribbon.Global.AddMessageProperty` which will not trigger update notification.
+Message properties is not a part of the message content. So system will provide call topic `Ribbon.Global.AddMessageProperty` which will not trigger update notification. This call topic doesn't require additional permissions since directory isn't take part in request. User must be authenticated.
 
 Properties also can edited on message update but in this case notification will be sent anyway.
 
@@ -36,9 +39,13 @@ Properties also can edited on message update but in this case notification will 
 All message properties type should be registered on message module by topic `Ribbon.Property.Register` with folowing payload:
 ```java
 {
-   "type": "IMPORTED",
-   "description": "Imported message by scheme",
    "tag": "import"
+   "propertyTypes" [
+      {
+         "type": "IMPORTED",
+         "description": "Imported message by scheme"
+      }
+   ]
 }
 ```
 
