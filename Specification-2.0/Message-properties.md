@@ -3,7 +3,7 @@
 
 ## Concept
 
-Allow mark any message by property with type. This type describes on itself purpose and logic of the property. Some of them will be used in logic of the system and most of them just for additional information.
+Allow mark any message by property with type. This type describes on itself purpose and logic of the property. Some of them will be used in logic of the system and most of them just for additional information. Each property also contains uniquie id for processing.
 
 ## Structure
 
@@ -11,6 +11,7 @@ Property data structure:
 ```java
 {
    "type": "MARK",
+   "uid": "cc275807-ad65-4830-bbc6-1cdc1cb4388e"
    "createdBy": "user",
    "created": "2020-06-06T00:00:00Z",
    "content": "User noted this message"
