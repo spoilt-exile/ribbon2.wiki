@@ -29,6 +29,8 @@ Following table displays connection between REST API calls and internal message 
 |`DELETE /api/message/:uid`|`Ribbon.Global.DeleteMessage`|Delete message|`MESSAGE`|`Ribbon.Global.Notification.MessageDeleted`|
 |`GET /api/message`|`Ribbon.Global.GetMessageAll`|Get messages paged (without content)|`MESSAGE`|-|
 |`GET /api/message`|`Ribbon.Global.GetMessageByUid`|Get message by uid|`MESSAGE`|-|
+|-|`Ribbon.Property.Register`|Register property type|`MESSAGE`|-|
+|`POST /api/message/property/:uid`|`Ribbon.Global.AddMessageProperty`|Add property to the message|`MESSAGE`|-|
 
 # Notification chart
 
