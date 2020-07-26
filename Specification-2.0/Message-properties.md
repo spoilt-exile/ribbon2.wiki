@@ -1,5 +1,8 @@
+## Status: IMPLEMENTED
+
 ## Changes
  - (2020-23-06) Update of structure, add details about security;
+ - (2020-26-07) Add uid for properties;
 
 ## Concept
 
