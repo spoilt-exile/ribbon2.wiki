@@ -281,7 +281,13 @@ Payload:
     "directories": ["System.Test"],
     "header": "New message",
     "content": "This is a new message",
-    "tags": ["test", "message", "findme"]
+    "tags": ["test", "message", "findme"],
+    "properties": [
+        {
+            "type": "MARK",
+            "content": "Received from foreign reporter AP"
+        }
+    ]
 }
 ```
 Hint: message can be added to several directories. For each of specified directory permission check will be performed.  
@@ -296,7 +302,16 @@ Response:
     "directories": ["System.Test", "Edit.Tranlation"],
     "header": "New message",
     "content": "This is a new message",
-    "tags": ["test", "message", "findme"]
+    "tags": ["test", "message", "findme"],
+    "properties": [
+        {
+            "uid": "d16108e4-76eb-44ba-b1b3-aecb78cba216",
+            "type": "MARK",
+            "content": "Received from foreign reporter AP",
+            "created": "2020-06-11T06:11:22Z", 
+            "createdBy": "user"
+        }
+    ]
 }
 ```
 Errors: 
@@ -316,11 +331,21 @@ Payload:
     "directories": ["System.Test"],
     "header": "New message",
     "content": "This is a new message\nAdded to translation team.",
-    "tags": ["test", "message", "findme", "transl"]
+    "tags": ["test", "message", "findme", "transl"],
+    "properties": [
+        {
+            "uid": "d16108e4-76eb-44ba-b1b3-aecb78cba216",
+            "type": "MARK",
+            "content": "Received from foreign reporter AP",
+            "created": "2020-06-11T06:11:22Z", 
+            "createdBy": "user"
+        }
+    ]
 }
 ```
 Response: same payload with initiated `updated` and `updatedBy` fields.  
 Hint: among all fields only following can be changed: `content`, `header`, `directories` and `tags`.  
+Hint: message properties can't be deleted, only added.
 Errors: 
  - `MESSAGE_NOT_FOUND` - incorrect message uid specified;
  - `DIRECTORY_NOT_FOUND` - incorrect directory specified;
