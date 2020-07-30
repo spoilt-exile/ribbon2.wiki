@@ -16,6 +16,7 @@ Register topic: `Ribbon.IO.Register`
 Register message payload:
 ```java
 {
+   "id": "import:mail",
    "type": "IMPORT",
    "protocol": "mail",
    "requiredConfigKeys": ["mailHost", "mailUsername", "mailPassword"...],
@@ -34,6 +35,7 @@ Shecme push payload:
 ```java
 {
    "name": "agency-mail",
+   "id": "import:mail",
    "type": "IMPORT",
    "protocol": "mail",
    "config": {
@@ -48,6 +50,7 @@ Shecme push payload:
 ```
 where:
  - `name` - name of the scheme which will be used on furter config (for exports mainly);
+ - `id` - id of the module;
  - `type` - type of the scheme;
  - `protocol` - protocol to be processed by scheme;
  - `config` - config of scheme. Should contain all keys from `requiredConfigKeys` on registration. Also it can contain several general config keys like: 
