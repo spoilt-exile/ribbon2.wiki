@@ -58,7 +58,7 @@ where:
      - `generalDirectory` - name of directory to add message to on import. Can be overriden by import module logic;
      - `generalPostExceptionDirectory` - name of the directory to post there stacktraces of the exceptions during IO operations. Useful for debug;
 
-Since import module separated to several running modules each import scheme message will be having protocol specific topic like `Ribbon.IO.SchemePush:mail`.
+Since import module separated to several running modules each import scheme message will be having protocol specific topic like `Ribbon.IO.SchemePush.mail`.
 
 Also there is `Ribbon.IO.SchemePop` topic to get scheme and `Ribbon.IO.SchemeRemove` to delete scheme.
 
