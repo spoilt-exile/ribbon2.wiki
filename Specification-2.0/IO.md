@@ -1,12 +1,17 @@
-## Status: CONCEPT
+## Status: IN_IMPLEMENTATION
+
+## Changes
+ - (2020-05-09) introduced new concept for import and message topics;
 
 ## Concept
 
 Import and export operations should be separated among two kind of modules: importers and exporters. 
 
-Importers by design will introduce core with abstract implementation for queue and sending messages. Implementation of import will be contained in specific protocol modules (as shared libraries). Importer will allow to activate only one single protocol for import. It will result in scheme where is one importer present per protocol to process.
+Importers by design will introduce core with abstract implementation for queue and sending messages. Implementation of import will be contained in specific protocol modules (as shared libraries).
 
-Exporters will introduce similar structure but it will activate all available protocols. Scaling can be done by adding another exporter.
+Exporters will introduce similar structure.
+
+Scaling of each type of modules can be done by adding a new instance of exchange module or by enabling additional protocol on less loaded instance.
 
 ## Register
 
@@ -30,8 +35,8 @@ All IO modules should send registration on startup or by demand from gateway (to
 
 Applied config on import or export protocol called scheme. All scheme method will handled by following topic.
 
-Scheme push topic: `Ribbon.IO.SchemePush`  
-Shecme push payload:
+Scheme push topic: `Ribbon.IO.SaveScheme.$type.$protocol`  
+Scheme save payload:
 ```java
 {
    "name": "agency-mail",
@@ -58,15 +63,15 @@ where:
      - `generalDirectory` - name of directory to add message to on import. Can be overriden by import module logic;
      - `generalPostExceptionDirectory` - name of the directory to post there stacktraces of the exceptions during IO operations. Useful for debug;
 
-Since import module separated to several running modules each import scheme message will be having protocol specific topic like `Ribbon.IO.SchemePush.mail`.
+All messaged topics for scheme operations should be specific for type of module and protocol.
 
-Also there is `Ribbon.IO.SchemePop` topic to get scheme and `Ribbon.IO.SchemeRemove` to delete scheme.
+Also there is `Ribbon.IO.GetScheme.$type.$protocol` topic to get scheme and `Ribbon.IO.SchemeDelete.$type.$protocol` to delete scheme.
 
-For export there is also topic to assing export scheme to directory: `Ribbon.IO.ExportSchemeAssign` with directory name in content. Exporter will check if scheme and directory exist and put this directory into export list.
+For export there is also topic to assing export scheme to directory: `Ribbon.IO.ExportSchemeAssign.$protocol` with directory and scheme name in content. Exporter will check if scheme and directory exist and put this directory into export list.
 
 ## Import process
 
-In general import routine should run in cycle and sleep for tmeout period before processing messages. When new messages is available in protocol source it will post it on preconfigured directory and make sure that protocol will not add this message as new on next run. It can be done by removing message, marking their id or tracking data of message.
+In general import routine should run in cycle and sleep for timeout period before processing messages. When new messages is available in protocol source it will post it on preconfigured directory and make sure that protocol will not add this message as new on next run. It can be done by removing message, marking their id or tracking data of message.
 
 ## Export process
 
