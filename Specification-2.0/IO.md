@@ -3,6 +3,7 @@
 ## Changes
  - (2020-05-09) introduced new concept for import and message topics;
  - (2020-08-09) added scheme status and API;
+ - (2020-12-08) refactor of registration and status sections;
 
 ## Concept
 
@@ -26,19 +27,9 @@ Register message payload:
    "type": "IMPORT",
    "protocol": "mail",
    "requiredConfigKeys": ["mailHost", "mailUsername", "mailPassword"...],
-   "schemes": [
-      {
-         "scheme": "agency-mail",
-         "nodes": [
-            {
-               "node": "ribbon2-import-plain-1:9200"
-               "status": "OK"
-               "lastUpdate": "2020-10-30T00:00:00.000+03:00[Europe/Kiev]",
-               "lastMessage": "Started."
-            }
-         ]
-      }
-   ]
+   "node": "ribbon2-import-plain-1",
+   "nodePort": 9200,
+   "schemes": ["agency-mail"]
 }
 ```
 
@@ -92,9 +83,23 @@ In opposite to import export will work around notifications. Export engine shoul
 
 ## Status of IO
 
-To keep track of all IO operations across all instances gateway will be used. During registration IO will send initial status and gateway should save it in memory. After it each import node will send update (by message topic `Ribbon.IO.Notification.SchemeStatusUpdated`) in short periods of time (for example in 5 min period) or in case of the error immediately. Gateway will update in-memory record to current status.
+To keep track of all IO operations across all instances gateway will be used. During registration IO will send id of node and gateway should save it in memory. After it each import node will send update (by message topic `Ribbon.IO.Notification.SchemeStatusUpdated`) in short periods of time (for example in 5 min period) or in case of the error immediately. Gateway will update in-memory record to current status.
 
 Current status will be available via API.
+
+Status update topic: `Ribbon.IO.Notification.SchemeStatusUpdated`  
+Status payload:
+```java
+{
+   "node": "ribbon2-import-plain-1",
+   "nodePort": 9200,
+   "id": "import:mail",
+   "scheme": "agency-mail",
+   "status": "OK",
+   "statusUpdated" "2020-12-12T23:59:59.000Z",
+   "statusMessage": "Message '5458904389082' imported."
+}
+```
 
 ## API
 
