@@ -4,6 +4,7 @@
  - (2020-05-09) introduced new concept for import and message topics;
  - (2020-08-09) added scheme status and API;
  - (2020-12-08) refactor of registration and status sections;
+ - (2021-01-08) adding notes about scaling and refresh API section;
 
 ## Concept
 
@@ -81,6 +82,12 @@ In general import routine should run in cycle and sleep for timeout period befor
 
 In opposite to import export will work around notifications. Export engine should check if message directories listed in export directory list. Then exporter will launch process of export scheme by scheme. After completion exporter will mark messages by properties (TBD) and call message module to do the same.
 
+## Scaling IO
+
+By now each instance of importer/exporter supports only single type of protocol to process. Adding new protocol to IO will require deployment of additional node.
+
+In theory IO process can be scaled by adding a new node to with same protocol. But it also requires connection to same db. In case of different nodes with same protocol and different databases it's not possible to update or delete scheme. Since gateway doesn't know which node contains which IO scheme.
+
 ## Status of IO
 
 To keep track of all IO operations across all instances gateway will be used. During registration IO will send id of node and gateway should save it in memory. After it each import node will send update (by message topic `Ribbon.IO.Notification.SchemeStatusUpdated`) in short periods of time (for example in 5 min period) or in case of the error immediately. Gateway will update in-memory record to current status.
@@ -105,10 +112,80 @@ Status payload:
 
 To access schemes, and status following API methods will be used:
 
-| Method | Description | Messages to module |
-|--------|-------------|--------------------|
-|`GET /api/io/protocols`|Gets list of protocol registrations with config required keys and scheme status.|-|
-|`POST /api/io/scheme`|Create scheme.|`Ribbon.IO.SaveScheme.$type.$protocol`|
-|`GET /api/io/scheme/:name`|Get scheme with config.|`Ribbon.IO.GetScheme.$type.$protocol`|
-|`DELETE /api/io/scheme/:name`|Delete scheme.|`Ribbon.IO.SchemeDelete.$type.$protocol`|
-|`POST /api/io/scheme/:name/assign/:dir`|Assign directory to scheme for export.|`Ribbon.IO.ExportSchemeAssign.$protocol`|
+**Operation: get available protocols.**  
+Method: `GET /{apiUrl}/api/io/protocols`  
+Response:  
+```java
+[
+   {
+      "id": "import:mail",
+      "type": "IMPORT",
+      "protocol": "mail",
+      "requiredConfigKeys": ["mailHost", "mailUsername", "mailPassword"...]
+   },
+   {
+      "id": "import:plain",
+      "type": "IMPORT",
+      "protocol": "plain",
+      "requiredConfigKeys": ["path", "charset", "format"...]
+   }
+]
+```
+
+**Operation: create/update scheme.**  
+Method: `POST {apiUrl}/api/io/scheme`  
+Payload: 
+```java
+{
+   "id": "import:mail",
+   "scheme": "import-gmail",
+   "config": [
+      "mailHost": "imap.gmail.com", 
+      "mailUsername": "username", 
+      "mailPassword": "password"
+      ...
+   ]
+}
+```
+Response: same scheme payload.
+
+**Operation: get schemes.**  
+Method: `GET /api/io/scheme`
+Response: 
+```java
+[
+   {
+      "id": "import:mail",
+      "type": "IMPORT",
+      "protocol": "mail",
+      "scheme": "import-gmail"
+   }
+]
+```
+
+**Operation: get scheme with config.**  
+Method: `GET /api/io/scheme/:type/:protocol/:name`  
+Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
+Response: 
+```java
+{
+   "id": "import:mail",
+   "scheme": "import-gmail",
+   "config": [
+      "mailHost": "imap.gmail.com", 
+      "mailUsername": "username", 
+      "mailPassword": "password"
+      ...
+   ]
+}
+```
+
+**Operation: delete scheme.**  
+Method: `DELETE /api/io/scheme/:type/:protocol/:name`  
+Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
+Response: raw status code 200.
+
+**Operation: assign export scheme to directory**  
+Method: `POST /api/io/export/scheme/:protocol/:name/assign/:dir`  
+Path variables: `:protocol` as protocol of scheme, `:name` as name of scheme and `:dir` as name of directory to assign;  
+Response: raw status code 200.
