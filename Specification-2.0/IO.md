@@ -5,6 +5,7 @@
  - (2020-08-09) added scheme status and API;
  - (2020-12-08) refactor of registration and status sections;
  - (2021-01-08) adding notes about scaling and refresh API section;
+ - (2021-01-11) remove status API for current phase;
 
 ## Concept
 
