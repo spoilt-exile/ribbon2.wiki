@@ -90,6 +90,8 @@ In theory IO process can be scaled by adding a new node to with same protocol. B
 
 ## Status of IO
 
+**Note: should not be implemented on current phase.**
+
 To keep track of all IO operations across all instances gateway will be used. During registration IO will send id of node and gateway should save it in memory. After it each import node will send update (by message topic `Ribbon.IO.Notification.SchemeStatusUpdated`) in short periods of time (for example in 5 min period) or in case of the error immediately. Gateway will update in-memory record to current status.
 
 Current status will be available via API.
@@ -176,7 +178,8 @@ Response:
       "mailUsername": "username", 
       "mailPassword": "password"
       ...
-   ]
+   ],
+   "status": "OK"
 }
 ```
 
