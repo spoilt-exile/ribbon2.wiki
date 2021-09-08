@@ -6,6 +6,7 @@
  - (2020-12-08) refactor of registration and status sections;
  - (2021-01-08) adding notes about scaling and refresh API section;
  - (2021-01-11) remove status API for current phase;
+ - (2021-09-09) sync with current changes;
 
 ## Concept
 
@@ -29,8 +30,6 @@ Register message payload:
    "type": "IMPORT",
    "protocol": "mail",
    "requiredConfigKeys": ["mailHost", "mailUsername", "mailPassword"...],
-   "node": "ribbon2-import-plain-1",
-   "nodePort": 9200,
    "schemes": ["agency-mail"]
 }
 ```
@@ -89,34 +88,12 @@ By now each instance of importer/exporter supports only single type of protocol 
 
 In theory IO process can be scaled by adding a new node to with same protocol. But it also requires connection to same db. In case of different nodes with same protocol and different databases it's not possible to update or delete scheme. Since gateway doesn't know which node contains which IO scheme.
 
-## Status of IO
-
-**Note: should not be implemented on current phase.**
-
-To keep track of all IO operations across all instances gateway will be used. During registration IO will send id of node and gateway should save it in memory. After it each import node will send update (by message topic `Ribbon.IO.Notification.SchemeStatusUpdated`) in short periods of time (for example in 5 min period) or in case of the error immediately. Gateway will update in-memory record to current status.
-
-Current status will be available via API.
-
-Status update topic: `Ribbon.IO.Notification.SchemeStatusUpdated`  
-Status payload:
-```java
-{
-   "node": "ribbon2-import-plain-1",
-   "nodePort": 9200,
-   "id": "import:mail",
-   "scheme": "agency-mail",
-   "status": "OK",
-   "statusUpdated" "2020-12-12T23:59:59.000Z",
-   "statusMessage": "Message '5458904389082' imported."
-}
-```
-
 ## API
 
-To access schemes, and status following API methods will be used:
+To access protocols and schemes following API methods will be used:
 
 **Operation: get available protocols.**  
-Method: `GET /{apiUrl}/api/io/protocols`  
+Method: `GET /{apiUrl}/api/io/protocol`  
 Response:  
 ```java
 [
@@ -179,8 +156,7 @@ Response:
       "mailUsername": "username", 
       "mailPassword": "password"
       ...
-   ],
-   "status": "OK"
+   ]
 }
 ```
 
