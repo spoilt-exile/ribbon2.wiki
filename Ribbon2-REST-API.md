@@ -1,3 +1,7 @@
+**Table of contents**
+
+[[_TOC_]]
+
 ## General
 
 By default API returns status code and some response.
