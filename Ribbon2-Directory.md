@@ -56,7 +56,7 @@ List of params:
  - `directory.createDirs` - array of the dirs which should be created on first startup;
  - `directory.permissions` - list of the permissions which should be created for proper work of the module. Other modules can create on directory module it's own permissions by calling `
 Ribbon.Global.InitPermissions`;
- - `db.*` - self-explainatory database settings;
+ - `db.*` - self-explainatory database settings. Settings can be override by following variables: `DB_JDBC_URL`, `DB_USERNAME` and `DB_PASSWORD`;
 
 ## Startup
 

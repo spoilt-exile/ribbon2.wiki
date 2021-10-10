@@ -35,7 +35,7 @@ List of params:
  - `http.authTokenName` - name of the auth header;
  - `http.authTokenSecret` - secret for signing JWT token;
  - `http.authTokenValidDays` - default validity period of token in days;
- - `db.*` - self-explainatory database settings;
+ - `db.*` - self-explainatory database settings. Settings can be override by following variables: `DB_JDBC_URL`, `DB_USERNAME` and `DB_PASSWORD`;
 
 Setting for database can be overriden by environment variables: `DB_JDBC_URL`, `DB_USERNAME`, `DB_PASSWORD`.
 

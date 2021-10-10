@@ -372,3 +372,5 @@ Method: `GET /api/message/:uid`
 Path varialbes: `:uid` as uid of message to delete.  
 Response: see example of group model above.  
 Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid.
+
+## IO

@@ -48,7 +48,7 @@ List of params:
 * `messenger.enablePermissionCaching` - flag to enable permission caching. By enabling this mode system will cache success checks of permissions from directory module in order to reduce inter module comminications;
 * `messenger.permissionCacheExpiry` - period of cache validity in minutes. WARNING: in case of rapid access edit it will result delay in applying changes;
 * `messenger.permissions` - list of the permissions which should be created for proper work of the module. Those permission will be sent to directory module by call;
-* `db.*` - self-explainatory database settings;
+* `db.*` - self-explainatory database settings. Settings can be override by following variables: `DB_JDBC_URL`, `DB_USERNAME` and `DB_PASSWORD`;
 
 ## Startup
 
