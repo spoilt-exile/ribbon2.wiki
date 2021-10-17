@@ -2,10 +2,10 @@
 
 IO module designed to import plain text files from fs. After importing it's content module removes file.
 
-**Id**: `import-plain`
-**Type**: `IMPORT`,
-**Protocol**: `plain`
-**Module class**: `tk.freaxsoftware.ribbon2.io.importer.plain.PlainImporter`
+**Id**: `import-plain`  
+**Type**: `IMPORT`,  
+**Protocol**: `plain`  
+**Module class**: `tk.freaxsoftware.ribbon2.io.importer.plain.PlainImporter`  
 
 ## Configuration
 

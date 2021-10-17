@@ -2,10 +2,10 @@
 
 IO module designed to import mail messages. Module can be configured to delete message after import or keep it marked. Also module can send response to the sender to inform of successful import of the message. Configuration may include list of email to receive message from and also mechanism to determine directory for importing.
 
-**Id**: `import-mail`
-**Type**: `IMPORT`,
-**Protocol**: `mail`
-**Module class**: `tk.freaxsoftware.ribbon2.io.importer.plain.MailImporter`
+**Id**: `import-mail`  
+**Type**: `IMPORT`,  
+**Protocol**: `mail`  
+**Module class**: `tk.freaxsoftware.ribbon2.io.importer.plain.MailImporter`  
 
 ## Configuration
 
