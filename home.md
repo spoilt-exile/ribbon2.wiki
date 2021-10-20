@@ -6,13 +6,22 @@ Ribbon2 is a new generation news messaging system based on old Ribbon System. It
 * Secure auth;
 * Ability to create tree of directories for messages with transparent access control;
 * Ability to post/edit/delete message in several directories;
+* Flexible input/output system for several protocols (by now plain text and mail);
 * Open API;
 
-### Pages
+### Main modules
  * [Gateway module](Ribbon2-Gateway)
  * [Directory module](Ribbon2-Directory)
  * [Message module](Ribbon2-Messanger)
  * [Exchanger module](Ribbon2-Exchanger)
+
+### IO modules
+ * [Import for plain text](IO/Import-Plain)
+ * [Import for mail messages](IO/Import-Mail)
+ * [Export for plain text](IO/Export-Plain)
+ * [Export for mail messages](IO/Export-Mail)
+
+### API documentation
  * [Ribbon2 REST API](Ribbon2-REST-API)
  * [System chart of message flow](System-API-to-message-chart)
 

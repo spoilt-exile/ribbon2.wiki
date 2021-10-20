@@ -10,7 +10,7 @@ IO module designed to import mail messages. Module can be configured to delete m
 ## Configuration
 
 Following config params required for this IO module:
-* `mailPop3Address` - address of mailbox to import from;
+* `mailPop3Address` - address of POP3 server to import from;
 * `mailPop3Port` - port of the pop3 mail server (default is 110);
 * `mailPop3Login` - login of user to mailbox;
 * `mailPop3Password` - password to mailbox;
@@ -22,11 +22,11 @@ Following config params required for this IO module:
 * `mailCopyright` - add copyright info on import. If unspecified then sender info will be used;
 * `mailSendReportBack` - enable sending report back to sendor on successuful import of the message. Disabled by default; 
 * `mailReportAdminAddress` - adds address of admin mail to sending error reports;
-* `mailSmtpAddress` - address of mailbox to send report from. If unspecified then `mailPop3Address` will be used;
+* `mailSmtpAddress` - address of SMTP server to send reports from. Required if `mailSendReportBack` is enabled;
 * `mailSmtpLogin` - login of user to mailbox to send report. If unspecified then `mailPop3Login` will be used;
 * `mailSmtpPassword` - password of user to mailbox to send report. If unspecified then `mailPop3Password` will be used;
 * `mailSmtpPort` - port of the smtp server (default is 25);
 * `mailSmtpSecurity` - type of security to connect to smtp (`NONE` or `SSL`). Default is `NONE`;
-* `mailSmtpFrom` - from address for sending report (optional).
-* `generalDirectory` - directory to import messages (optional);
+* `mailSmtpFrom` - from address for sending report. Required if `mailSendReportBack` is enabled;
+* `generalDirectory` - directory to import messages. Required if `mailDirectoryList` not set;
 * `generalTimeout` - timeout in minutes between import runs;

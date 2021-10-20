@@ -374,3 +374,81 @@ Response: see example of group model above.
 Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid.
 
 ## IO
+
+**Operation: get available protocols.**  
+Method: `GET /{apiUrl}/api/io/protocol`  
+Response:  
+```java
+[
+   {
+      "id": "import:mail",
+      "type": "IMPORT",
+      "protocol": "mail",
+      "requiredConfigKeys": ["mailHost", "mailUsername", "mailPassword"...]
+   },
+   {
+      "id": "import:plain",
+      "type": "IMPORT",
+      "protocol": "plain",
+      "requiredConfigKeys": ["path", "charset", "format"...]
+   }
+]
+```
+
+**Operation: create/update scheme.**  
+Method: `POST {apiUrl}/api/io/scheme`  
+Payload: 
+```java
+{
+   "id": "import:mail",
+   "scheme": "import-gmail",
+   "config": [
+      "mailHost": "imap.gmail.com", 
+      "mailUsername": "username", 
+      "mailPassword": "password"
+      ...
+   ]
+}
+```
+Response: same scheme payload.
+
+**Operation: get schemes.**  
+Method: `GET /api/io/scheme`
+Response: 
+```java
+[
+   {
+      "id": "import:mail",
+      "type": "IMPORT",
+      "protocol": "mail",
+      "scheme": "import-gmail"
+   }
+]
+```
+
+**Operation: get scheme with config.**  
+Method: `GET /api/io/scheme/:type/:protocol/:name`  
+Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
+Response: 
+```java
+{
+   "id": "import:mail",
+   "scheme": "import-gmail",
+   "config": [
+      "mailHost": "imap.gmail.com", 
+      "mailUsername": "username", 
+      "mailPassword": "password"
+      ...
+   ]
+}
+```
+
+**Operation: delete scheme.**  
+Method: `DELETE /api/io/scheme/:type/:protocol/:name`  
+Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
+Response: raw status code 200.
+
+**Operation: assign export scheme to directory**  
+Method: `POST /api/io/export/scheme/:protocol/:name/assign/:dir`  
+Path variables: `:protocol` as protocol of scheme, `:name` as name of scheme and `:dir` as name of directory to assign;  
+Response: raw status code 200.
