@@ -5,7 +5,7 @@ IO module designed to export messages by mail.
 **Id**: `export-mail`  
 **Type**: `EXPORT`  
 **Protocol**: `mail`  
-**Module class**: `tk.freaxsoftware.ribbon2.io.exporter.plain.MailExporter`  
+**Module class**: `tk.freaxsoftware.ribbon2.io.exporter.mail.MailExporter`  
 
 ## Configuration
 
