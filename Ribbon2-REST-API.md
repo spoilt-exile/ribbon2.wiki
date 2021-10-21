@@ -373,6 +373,25 @@ Path varialbes: `:uid` as uid of message to delete.
 Response: see example of group model above.  
 Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid.
 
+**Operation: add message property.**  
+Method: `POST /api/message/property/:uid`  
+Payload: 
+```java{
+    "type": "MARK",
+    "content": "Example text"
+}
+```
+Response:
+```java{
+    "uid": "d16108e4-76eb-44ba-b1b3-aecb78cba216",
+    "createdBy": "user",
+    "created": "2020-06-11T06:11:22Z",
+    "type": "MARK",
+    "content": "Example text"
+}
+```
+Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid or `PROPERTY_TYPE_NOT_FOUND` if property type not registered.
+
 ## IO
 
 **Operation: get available protocols.**  
