@@ -17,3 +17,4 @@ Following config params required for this IO module:
 * `mailSmtpPort` - port of the smtp server (default is 25);
 * `mailSmtpSecurity` - type of security to connect to smtp (`NONE` or `SSL`). Default is `NONE`;
 * `mailSmtpFrom` - from address for sending report;
+* `mailSmtpDebug` - print additional debug information during processing. Disabled by default;
