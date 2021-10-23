@@ -5,7 +5,7 @@ IO module designed to export plain text files to fs.
 **Id**: `export-plain`  
 **Type**: `EXPORT`,  
 **Protocol**: `plain`  
-**Module class**: `tk.freaxsoftware.ribbon2.io.importer.plain.PlainExporter`  
+**Module class**: `tk.freaxsoftware.ribbon2.io.exporter.plain.PlainExporter`  
 
 ## Configuration
 
