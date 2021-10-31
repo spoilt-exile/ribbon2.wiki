@@ -22,15 +22,16 @@ Following table displays connection between REST API calls and internal message 
 |`GET /api/directory`|`Ribbon.Global.GetDirectoryAll`|Get directories paged|`DIRECTORY`|-|
 |`GET /api/directory/:path`|`Ribbon.Global.GetDirectoryByPath`|Get directory by path|`DIRECTORY`|-|
 |`POST /api/directory/access/:path`|`Ribbon.Global.EditDirectoryAccess`|Edit directory access for user/groups|`DIRECTORY`|-|
-|-|`Ribbon.Global.InitPermissions`|Init permissions for directories from other units|`DIRECTORY`|-|
-|-|`Ribbon.Global.CheckDirectoryAccess`|Check access on directories by registered permission|`DIRECTORY`|-|
 |`POST /api/message`|`Ribbon.Global.CreateMessage`|Create message|`MESSAGE`|`Ribbon.Global.Notification.MessageCreated`|
 |`PUT /api/message`|`Ribbon.Global.UpdateMessage`|Update message|`MESSAGE`|`Ribbon.Global.Notification.MessageUpdated`|
 |`DELETE /api/message/:uid`|`Ribbon.Global.DeleteMessage`|Delete message|`MESSAGE`|`Ribbon.Global.Notification.MessageDeleted`|
 |`GET /api/message`|`Ribbon.Global.GetMessageAll`|Get messages paged (without content)|`MESSAGE`|-|
 |`GET /api/message`|`Ribbon.Global.GetMessageByUid`|Get message by uid|`MESSAGE`|-|
-|-|`Ribbon.Property.Register`|Register property type|`MESSAGE`|-|
 |`POST /api/message/property/:uid`|`Ribbon.Global.AddMessageProperty`|Add property to the message|`MESSAGE`|-|
+|`POST /api/io/scheme`|`Ribbon.IO.SaveScheme.$type.$protocol`|Save IO scheme|`EXCHANGER`|-|
+|`GET /api/io/scheme/:type/:protocol/:name`|`Ribbon.IO.GetScheme.$type.$protocol`|Get IO scheme with config|`EXCHANGER`|-|
+|`DELETE /api/io/scheme/:type/:protocol/:name`|`Ribbon.IO.SchemeDelete.$type.$protocol`|Delete IO scheme|`EXCHANGER`|-|
+|`POST /api/io/export/scheme/:protocol/:name/assign/:dir`|`Ribbon.IO.ExportSchemeAssign.$protocol`|Assign export scheme to directory|`EXCHANGER`|-|
 
 # Notification chart
 
@@ -44,9 +45,9 @@ Following table displays which module process which notification.
 |`Ribbon.Global.Notification.GroupCreated`|`DIRECTORY`|Sync group data|
 |`Ribbon.Global.Notification.GroupUpdated`|`DIRECTORY`|Sync group data|
 |`Ribbon.Global.Notification.GroupDeleted`|`DIRECTORY`|Sync group data|
-|`Ribbon.Global.Notification.DirectoryCreated`|`MESSAGE`|Sync directory data|
-|`Ribbon.Global.Notification.DirectoryUpdated`|`MESSAGE`|Sync directory data|
-|`Ribbon.Global.Notification.DirectoryDeleted`|`MESSAGE`|Sync directory data|
+|`Ribbon.Global.Notification.DirectoryCreated`|`MESSAGE`,`EXCHANGER`|Sync directory data|
+|`Ribbon.Global.Notification.DirectoryUpdated`|`MESSAGE`,`EXCHANGER`|Sync directory data|
+|`Ribbon.Global.Notification.DirectoryDeleted`|`MESSAGE`,`EXCHANGER`|Sync directory data|
 
 # Sub-call chart
 
@@ -56,3 +57,7 @@ Certain modules can invoke inter module call. Each inter module activity listed 
 |---------------|------------|------|--------------------|-------------|
 |`MESSAGE`|`Ribbon.Global.InitPermissions`|Async|`DIRECTORY`|Init messages permissions on directories module|
 |`MESSAGE`|`Ribbon.Global.CheckDirectoryAccess`|Sync|`DIRECTORY`|Checking access by permission on directories|
+|`EXCHANGER`|`Ribbon.IO.Register`|Async|`GATEWAY`|Register IO module on gateway|
+|`EXCHANGER`|`Ribbon.Property.Register`|Async|`MESSAGE`|Register IO property accroding to type and protocol|
+|`EXCHANGER`|`Ribbon.Global.CreateMessage`|Sync|`MESSAGE`|Create message during import|
+|`EXCHANGER`|`POST /api/message/property/:uid`|Async|`MESSAGE`|Add property to exported message|

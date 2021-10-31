@@ -1,9 +1,3 @@
-## Status: IMPLEMENTED
-
-## Changes
- - (2020-23-06) Update of structure, add details about security;
- - (2020-26-07) Add uid for properties;
-
 ## Concept
 
 Allow mark any message by property with type. This type describes on itself purpose and logic of the property. Some of them will be used in logic of the system and most of them just for additional information. Each property also contains uniquie id for processing.

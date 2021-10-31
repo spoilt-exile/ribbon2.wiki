@@ -376,13 +376,15 @@ Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid.
 **Operation: add message property.**  
 Method: `POST /api/message/property/:uid`  
 Payload: 
-```java{
+```java
+{
     "type": "MARK",
     "content": "Example text"
 }
 ```
 Response:
-```java{
+```java
+{
     "uid": "d16108e4-76eb-44ba-b1b3-aecb78cba216",
     "createdBy": "user",
     "created": "2020-06-11T06:11:22Z",
@@ -395,7 +397,7 @@ Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid or `PROPERTY_TYPE_NOT_FOU
 ## IO
 
 **Operation: get available protocols.**  
-Method: `GET /{apiUrl}/api/io/protocol`  
+Method: `GET /api/io/protocol`  
 Response:  
 ```java
 [
@@ -415,7 +417,7 @@ Response:
 ```
 
 **Operation: create/update scheme.**  
-Method: `POST {apiUrl}/api/io/scheme`  
+Method: `POST /api/io/scheme`  
 Payload: 
 ```java
 {
@@ -453,12 +455,12 @@ Response:
 {
    "id": "import:mail",
    "scheme": "import-gmail",
-   "config": [
+   "config": {
       "mailHost": "imap.gmail.com", 
       "mailUsername": "username", 
       "mailPassword": "password"
       ...
-   ]
+   }
 }
 ```
 
