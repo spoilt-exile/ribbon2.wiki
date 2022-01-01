@@ -44,6 +44,9 @@ List of error codes:
 * `PERMISSION_VALIDATION_FAILED` - permission data validation failed, status code - 400;
 * `MESSAGE_NOT_FOUND` - required message not found, status code - 404;
 * `MESSAGE_DIRECORIES_REQUIRED` - directory list in message is empty or not valid, status code - 400;
+* `PROPERTY_TYPE_NOT_FOUND` - property type not found or not registered, status code - 404;
+* `IO_SCHEME_NOT_FOUND` - IO scheme not found, status code - 404;
+* `IO_SCHEME_CONFIG_ERROR` - incorrect config for IO scheme. Depends on protocol and type of scheme. Status code - 404;
 
 ## Auth
 
@@ -212,7 +215,7 @@ Response: same payload.
 Hint: in fact only `description` field can be updated.   
 Errors: `DIRECTORY_NOT_FOUND` if specified incorrect full name.
 
-**Operation: delete group.**  
+**Operation: delete directory.**  
 Method: `DELETE /api/direcotry/:path`  
 Path varialbes: `:path` as full name of directory to delete.  
 Restrictions: user should have permission `canDeleteDir` on current directory.  

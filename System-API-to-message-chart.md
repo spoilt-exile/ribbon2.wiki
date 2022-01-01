@@ -48,6 +48,9 @@ Following table displays which module process which notification.
 |`Ribbon.Global.Notification.DirectoryCreated`|`MESSAGE`,`EXCHANGER`|Sync directory data|
 |`Ribbon.Global.Notification.DirectoryUpdated`|`MESSAGE`,`EXCHANGER`|Sync directory data|
 |`Ribbon.Global.Notification.DirectoryDeleted`|`MESSAGE`,`EXCHANGER`|Sync directory data|
+|`Ribbon.Global.Notification.MessageCreated`|`EXCHANGER`|Sync message data|
+|`Ribbon.Global.Notification.MessageUpdated`|-|Sync message data|
+|`Ribbon.Global.Notification.MessageDeleted`|-|Sync message data|
 
 # Sub-call chart
 
@@ -55,9 +58,9 @@ Certain modules can invoke inter module call. Each inter module activity listed 
 
 | Source module | Call topic | Mode | Destination module | Description |
 |---------------|------------|------|--------------------|-------------|
-|`MESSAGE`|`Ribbon.Global.InitPermissions`|Async|`DIRECTORY`|Init messages permissions on directories module|
-|`MESSAGE`|`Ribbon.Global.CheckDirectoryAccess`|Sync|`DIRECTORY`|Checking access by permission on directories|
+|`MESSAGE`,`EXCHANGER`|`Ribbon.Global.InitPermissions`|Async|`DIRECTORY`|Init messages permissions on directories module|
+|`MESSAGE`,`EXCHANGER`|`Ribbon.Global.CheckDirectoryAccess`|Sync|`DIRECTORY`|Checking access by permission on directories|
 |`EXCHANGER`|`Ribbon.IO.Register`|Async|`GATEWAY`|Register IO module on gateway|
 |`EXCHANGER`|`Ribbon.Property.Register`|Async|`MESSAGE`|Register IO property accroding to type and protocol|
 |`EXCHANGER`|`Ribbon.Global.CreateMessage`|Sync|`MESSAGE`|Create message during import|
-|`EXCHANGER`|`POST /api/message/property/:uid`|Async|`MESSAGE`|Add property to exported message|
+|`EXCHANGER`|`Ribbon.Global.AddMessageProperty`|Async|`MESSAGE`|Add property to exported message|
