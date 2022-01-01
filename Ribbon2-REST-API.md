@@ -13,7 +13,7 @@ Any paginated API method supports following query params:
  - `direction` - direction of sorting on order by. Defaul value `ASC`;
 
 Example of paginated response:
-```
+```java
 {
     "content": [...],
     "totalCount": 1000
@@ -21,7 +21,7 @@ Example of paginated response:
 ```
 
 Error response format:
-```
+```java
 {
     "code": "ACCESS_DENIED",
     "message": "Access denied for directory 'System.Test'"
@@ -61,7 +61,7 @@ Use received token in `x-ribbon2-auth` (name of header can be override by config
 **Operation: get current account.**  
 Method: `GET {apiUrl}/api/account`  
 Response:
-```
+```java
 {
     "id": 1
     "login": "user",
@@ -82,7 +82,7 @@ Response:
 **Operation: create user.**  
 Method: `POST /api/user`  
 Payload: 
-```
+```java
 {
     "login": "user",
     "password": "RawPassword"
@@ -103,7 +103,7 @@ Response: same payload with initiated `id` value and without `password` field.
 **Operation: edit user.**  
 Method: `PUT /api/user`  
 Payload: 
-```
+```java
 {
     "id": "100",
     "login": "user",
@@ -146,7 +146,7 @@ Errors: `USER_NOT_FOUND` if specified incorrect id.
 **Operation: create group.**  
 Method: `POST /api/group`  
 Payload: 
-```
+```java
 {
     "name": "UserGroup",
     "description": "Defaul user group"
@@ -157,7 +157,7 @@ Response: same payload with initiated `id`.
 **Operation: edit group.**  
 Method: `PUT /api/group`  
 Payload: 
-```
+```java
 {
     "id": "101"
     "name": "UserGroup",
@@ -190,7 +190,7 @@ Errors: `GROUP_NOT_FOUND` if specified incorrect id.
 Method: `POST /api/directory`  
 Restrictions: user should have permission `canCreateDir` on parent directory.  
 Payload: 
-```
+```java
 {
     "fullName": "System.Test",
     "description": "Test directory"
@@ -203,7 +203,7 @@ Response: same payload with initiated `id` and `name`.
 Method: `PUT /api/direcotry`  
 Restrictions: user should have permission `canUpdateDir` on current directory.  
 Payload: 
-```
+```java
 {
     "id": "102"
     "name": "Test",
@@ -227,7 +227,7 @@ Method: `POST /api/directory/access/:path`
 Path varialbes: `:path` as full name of directory to edit.  
 Restrictions: user should have permission `canEditAccessDir` on current directory.  
 Payload:
-```
+```java
 [
    {
       "name": "user",
@@ -283,7 +283,7 @@ Errors: `DIRECTORY_NOT_FOUND` if specified incorrect path.
 Method: `POST /api/message`  
 Restrictions: user should have permission `canCreateMessage` on current directory.  
 Payload: 
-```
+```java
 {
     "directories": ["System.Test"],
     "header": "New message",
@@ -300,7 +300,7 @@ Payload:
 Hint: message can be added to several directories. For each of specified directory permission check will be performed.  
 Hint: parent message can be specified by `parentUid` field value. Specified UID will be checked.  
 Response:
-```
+```java
 {
     "id": 104,
     "uid": "b6dca352-184c-4afe-837f-8d33138d84e8",
@@ -329,7 +329,7 @@ Errors:
 Method: `PUT /api/message`  
 Restrictions: user should have permission `canUpdateMessage` on current directory.  
 Payload: 
-```
+```java
 {
     "id": 104,
     "uid": "b6dca352-184c-4afe-837f-8d33138d84e8",
