@@ -50,7 +50,7 @@ List of error codes:
 
 ## Auth
 
-**Operation: authentication.**  
+### Authentication
 Method: `POST {apiUrl}/auth`  
 Params: `login` and `password`.  
 Response: raw JWT token.  
@@ -58,7 +58,7 @@ Errors: raw 403 Forbidden response in case of incorrect credentials.
 
 Use received token in `x-ribbon2-auth` (name of header can be override by config, see gateway section) header to get access to secured API.
 
-**Operation: get current account.**  
+### Get current account
 Method: `GET {apiUrl}/api/account`  
 Response:
 ```java
@@ -79,7 +79,7 @@ Response:
 
 ## Users
 
-**Operation: create user.**  
+### Create user
 Method: `POST /api/user`  
 Payload: 
 ```java
@@ -100,7 +100,7 @@ Payload:
 Hint: only existing group will be linked.  
 Response: same payload with initiated `id` value and without `password` field.
 
-**Operation: edit user.**  
+### Edit user
 Method: `PUT /api/user`  
 Payload: 
 ```java
@@ -124,18 +124,18 @@ Hint: if `password` field were not specified on edit system will keep old passwo
 Response: same payload without `password` field.  
 Errors: `USER_NOT_FOUND` if specified incorrect id.
 
-**Operation: delete user.**  
+### Delete user
 Method: `DELETE /api/user/:id`  
 Path varialbes: `:id` as id of user to delete.  
 Response: raw status code 200.  
 Errors: `USER_NOT_FOUND` if specified incorrect id.
 
-**Operation: get users page.**  
+### Get users page
 Method: `GET /api/user`  
 Params: see query params for paginated API above.  
 Response: see example of response above.
 
-**Operation: get user by id.**  
+### Get user by id
 Method: `GET /api/user/:id`  
 Path varialbes: `:id` as id of user to get.   
 Response: see example of user model above.  
@@ -143,7 +143,7 @@ Errors: `USER_NOT_FOUND` if specified incorrect id.
 
 ## Groups
 
-**Operation: create group.**  
+### Create group
 Method: `POST /api/group`  
 Payload: 
 ```java
@@ -154,7 +154,7 @@ Payload:
 ```
 Response: same payload with initiated `id`.
 
-**Operation: edit group.**  
+### Edit group
 Method: `PUT /api/group`  
 Payload: 
 ```java
@@ -165,20 +165,19 @@ Payload:
 }
 ```
 Response: same payload.  
-Errors: `GROUP_NOT_FOUND` if specified incorrect id.
 
-**Operation: delete group.**  
+### Delete group
 Method: `DELETE /api/group/:id`  
 Path varialbes: `:id` as id of group to delete.  
 Response: raw status code 200.  
 Errors: `GROUP_NOT_FOUND` if specified incorrect id.
 
-**Operation: get groups page.**  
+### Get groups page
 Method: `GET /api/group`  
 Params: see query params for paginated API above.  
 Response: see example of response above.
 
-**Operation: get group by id.**  
+### Get group by id
 Method: `GET /api/group/:id`  
 Path varialbes: `:id` as id of group to get.  
 Response: see example of group model above.  
@@ -198,8 +197,9 @@ Payload:
 ```
 Hint: system will create all parent directories if they doesn't exist. In this case permission check will be performed on last esisting directory in path.  
 Response: same payload with initiated `id` and `name`.
+Errors: `ACCESS_DENIED` if user doesn't have permission to create such directory.
 
-**Operation: edit directory.**  
+### Edit directory
 Method: `PUT /api/direcotry`  
 Restrictions: user should have permission `canUpdateDir` on current directory.  
 Payload: 
@@ -213,16 +213,20 @@ Payload:
 ```
 Response: same payload.  
 Hint: in fact only `description` field can be updated.   
-Errors: `DIRECTORY_NOT_FOUND` if specified incorrect full name.
+Errors: 
+ - `DIRECTORY_NOT_FOUND` - specified incorrect full name;
+ - `ACCESS_DENIED` - user doesn't have permission to edit directory;
 
-**Operation: delete directory.**  
+### Delete directory
 Method: `DELETE /api/direcotry/:path`  
 Path varialbes: `:path` as full name of directory to delete.  
 Restrictions: user should have permission `canDeleteDir` on current directory.  
 Response: raw status code 200.  
-Errors: `DIRECTORY_NOT_FOUND` if specified incorrect path.
+Errors: 
+ - `DIRECTORY_NOT_FOUND` - specified incorrect full name;
+ - `ACCESS_DENIED` - user doesn't have permission to delete directory;
 
-**Operation: edit directory access.**
+### Edit directory access
 Method: `POST /api/directory/access/:path`  
 Path varialbes: `:path` as full name of directory to edit.  
 Restrictions: user should have permission `canEditAccessDir` on current directory.  
@@ -265,13 +269,14 @@ Errors:
  - `GROUP_NOT_FOUND` - specified group not present;
  - `PERMISSION_NOT_FOUND` - specified permission not present;
  - `PERMISSION_VALIDATION_FAILED` - input data of request is incorrect;
+ - `ACCESS_DENIED` - user doesn't have permission to edit directory access;
 
-**Operation: get directories page.**  
+### Get directories page
 Method: `GET /api/direcotry`  
 Params: see query params for paginated API above.  
 Response: see example of response above.
 
-**Operation: get directory by path.**  
+### Get directory by path
 Method: `GET /api/direcotry/:path`  
 Path varialbes: `:path` as full name of directory to delete.  
 Response: see example of group model above.  
@@ -279,7 +284,7 @@ Errors: `DIRECTORY_NOT_FOUND` if specified incorrect path.
 
 ## Messaging
 
-**Operation: create message.**  
+### Create message
 Method: `POST /api/message`  
 Restrictions: user should have permission `canCreateMessage` on current directory.  
 Payload: 
@@ -287,6 +292,7 @@ Payload:
 {
     "directories": ["System.Test"],
     "header": "New message",
+    "parentUid": "cbd92252-a18c-4f5d-ad89-6a551f7ee2df",
     "content": "This is a new message",
     "tags": ["test", "message", "findme"],
     "properties": [
@@ -304,6 +310,7 @@ Response:
 {
     "id": 104,
     "uid": "b6dca352-184c-4afe-837f-8d33138d84e8",
+    "parentUid": "cbd92252-a18c-4f5d-ad89-6a551f7ee2df",
     "createdBy": "user",
     "created": "2020-06-11T06:11:22Z",
     "directories": ["System.Test", "Edit.Tranlation"],
@@ -323,9 +330,11 @@ Response:
 ```
 Errors: 
  - `DIRECTORY_NOT_FOUND` - incorrect directory specified;
- - `MESSAGE_DIRECORIES_REQUIRED` - directories array is empty;
+ - `MESSAGE_DIRECTORIES_REQUIRED` - directories array is empty;
+ - `MESSAGE_NOT_FOUND` - message specified in `parentUid` field doesn't exist;
+ - `ACCESS_DENIED` - user doesn't have permission to create message on one of the directories;
 
-**Operation: edit message.**  
+### Edit message
 Method: `PUT /api/message`  
 Restrictions: user should have permission `canUpdateMessage` on current directory.  
 Payload: 
@@ -357,26 +366,32 @@ Errors:
  - `MESSAGE_NOT_FOUND` - incorrect message uid specified;
  - `DIRECTORY_NOT_FOUND` - incorrect directory specified;
  - `MESSAGE_DIRECORIES_REQUIRED` - directories array is empty;
+ - `ACCESS_DENIED` - user doesn't have permission to edit message on one of the directories;
 
-**Operation: delete message.**  
+### Delete message
 Method: `DELETE /api/message/:uid`  
 Path varialbes: `:uid` as uid of message to delete.  
 Restrictions: user should have permission `canDeleteMessage` on current directory.  
 Response: raw status code 200.  
-Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid.
+Errors: 
+ - `MESSAGE_NOT_FOUND` - specified incorrect uid.
+ - `ACCESS_DENIED` - user doesn't have permission to create message on one of the directories;
 
-**Operation: get messages page.**  
+### Get messages page
 Method: `GET /api/message`  
 Params: see query params for paginated API above.  
 Response: see example of response above.
+Errors: `ACCESS_DENIED` if user doesn't have permission to edit message on one of the directories.
 
-**Operation: get message by uid.**  
+### Get message by uid
 Method: `GET /api/message/:uid`  
 Path varialbes: `:uid` as uid of message to delete.  
 Response: see example of group model above.  
-Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid.
+Errors: 
+ - `MESSAGE_NOT_FOUND` - specified incorrect uid;
+ - `ACCESS_DENIED` - user doesn't have permission to create message on one of the directories;
 
-**Operation: add message property.**  
+### Add message property
 Method: `POST /api/message/property/:uid`  
 Payload: 
 ```java
@@ -395,11 +410,13 @@ Response:
     "content": "Example text"
 }
 ```
-Errors: `MESSAGE_NOT_FOUND` if specified incorrect uid or `PROPERTY_TYPE_NOT_FOUND` if property type not registered.
+Errors: 
+ - `MESSAGE_NOT_FOUND` - specified incorrect uid;
+ - `PROPERTY_TYPE_NOT_FOUND` - property type not registered.
 
 ## IO
 
-**Operation: get available protocols.**  
+### Get available protocols
 Method: `GET /api/io/protocol`  
 Response:  
 ```java
@@ -419,7 +436,7 @@ Response:
 ]
 ```
 
-**Operation: create/update scheme.**  
+### Create/update scheme
 Method: `POST /api/io/scheme`  
 Payload: 
 ```java
@@ -436,7 +453,7 @@ Payload:
 ```
 Response: same scheme payload.
 
-**Operation: get schemes.**  
+### Get schemes
 Method: `GET /api/io/scheme`
 Response: 
 ```java
@@ -450,7 +467,7 @@ Response:
 ]
 ```
 
-**Operation: get scheme with config.**  
+### Get scheme with config
 Method: `GET /api/io/scheme/:type/:protocol/:name`  
 Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
 Response: 
@@ -466,13 +483,18 @@ Response:
    }
 }
 ```
+Errors: `IO_SCHEME_NOT_FOUND` if scheme doesn't exist.
 
-**Operation: delete scheme.**  
+### Delete scheme
 Method: `DELETE /api/io/scheme/:type/:protocol/:name`  
 Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
 Response: raw status code 200.
+Errors: `IO_SCHEME_NOT_FOUND` if scheme doesn't exist.
 
-**Operation: assign export scheme to directory**  
+### Assign export scheme to directory
 Method: `POST /api/io/export/scheme/:protocol/:name/assign/:dir`  
 Path variables: `:protocol` as protocol of scheme, `:name` as name of scheme and `:dir` as name of directory to assign;  
 Response: raw status code 200.
+Errors: 
+ - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
+ - `DIRECTORY_NOT_FOUND` - specified directory doesn't exist;
