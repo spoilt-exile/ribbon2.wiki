@@ -10,6 +10,8 @@ Example:
 ```java
 {
     "exchanger": {
+        "enablePermissionCaching": true,
+        "permissionCacheExpiry": 5,
         "importPermissions": [
             {
                 "key": "canAssignImport",
@@ -37,6 +39,8 @@ Example:
 ```
 
 List of params:
+* `exchanger.enablePermissionCaching` - flag to enable permission caching. By enabling this mode system will cache success checks of permissions from directory module in order to reduce inter module comminications;
+* `exchanger.permissionCacheExpiry` - period of cache validity in minutes. WARNING: in case of rapid access edit it will result delay in applying changes;
 * `exchanger.importPermissions` - list of permissions required for import;
 * `exchanger.exportPermissions` - list of permissions required for export;
 * `exchanger.type` - type of the IO operation for current exchanger instance: `IMPORT` or `EXPORT`. Can be overriden by `EXCHANGER_TYPE` variable;
