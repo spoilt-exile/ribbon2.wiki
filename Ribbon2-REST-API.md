@@ -138,7 +138,7 @@ Errors:
 ### Get users page
 Method: `GET /api/user`  
 Params: see query params for paginated API above.  
-Response: see example of response above.
+Response: see example of response above.  
 Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Get user by id
