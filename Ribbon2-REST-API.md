@@ -98,7 +98,7 @@ Payload:
 }
 ```
 Hint: only existing group will be linked.  
-Response: same payload with initiated `id` value and without `password` field.
+Response: same payload with initiated `id` value and without `password` field.  
 Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Edit user
@@ -160,7 +160,7 @@ Payload:
     "description": "Defaul user group"
 }
 ```
-Response: same payload with initiated `id`.
+Response: same payload with initiated `id`.  
 Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Edit group
@@ -187,7 +187,7 @@ Errors:
 ### Get groups page
 Method: `GET /api/group`  
 Params: see query params for paginated API above.  
-Response: see example of response above.
+Response: see example of response above.  
 Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Get group by id
@@ -211,7 +211,7 @@ Payload:
 }
 ```
 Hint: system will create all parent directories if they doesn't exist. In this case permission check will be performed on last esisting directory in path.  
-Response: same payload with initiated `id` and `name`.
+Response: same payload with initiated `id` and `name`.  
 Errors: `ACCESS_DENIED` if user doesn't have permission to create such directory.
 
 ### Edit directory
@@ -227,7 +227,7 @@ Payload:
 }
 ```
 Response: same payload.  
-Hint: in fact only `description` field can be updated.   
+Hint: in fact only `description` field can be updated.  
 Errors: 
  - `DIRECTORY_NOT_FOUND` - specified incorrect full name;
  - `ACCESS_DENIED` - user doesn't have permission to edit directory;
@@ -376,7 +376,7 @@ Payload:
 ```
 Response: same payload with initiated `updated` and `updatedBy` fields.  
 Hint: among all fields only following can be changed: `content`, `header`, `directories` and `tags`.  
-Hint: message properties can't be deleted, only added.
+Hint: message properties can't be deleted, only added.  
 Errors: 
  - `MESSAGE_NOT_FOUND` - incorrect message uid specified;
  - `DIRECTORY_NOT_FOUND` - incorrect directory specified;
@@ -395,7 +395,7 @@ Errors:
 ### Get messages page
 Method: `GET /api/message`  
 Params: see query params for paginated API above.  
-Response: see example of response above.
+Response: see example of response above.  
 Errors: `ACCESS_DENIED` if user doesn't have permission to edit message on one of the directories.
 
 ### Get message by uid
@@ -467,7 +467,7 @@ Payload:
    ]
 }
 ```
-Response: same scheme payload.
+Response: same scheme payload.  
 Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Get schemes
@@ -508,7 +508,7 @@ Errors:
 ### Delete scheme
 Method: `DELETE /api/io/scheme/:type/:protocol/:name`  
 Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
-Response: raw status code 200.
+Response: raw status code 200.  
 Errors: 
  - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
  - `ACCESS_DENIED` - user doesn't belongs to admin group;
@@ -516,7 +516,7 @@ Errors:
 ### Assign export scheme to directory
 Method: `POST /api/io/export/scheme/:protocol/:name/assign/:dir`  
 Path variables: `:protocol` as protocol of scheme, `:name` as name of scheme and `:dir` as name of directory to assign;  
-Response: raw status code 200.
+Response: raw status code 200.  
 Errors: 
  - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
  - `DIRECTORY_NOT_FOUND` - specified directory doesn't exist;
