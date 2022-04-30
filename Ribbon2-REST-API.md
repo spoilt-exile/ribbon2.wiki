@@ -99,6 +99,7 @@ Payload:
 ```
 Hint: only existing group will be linked.  
 Response: same payload with initiated `id` value and without `password` field.
+Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Edit user
 Method: `PUT /api/user`  
@@ -122,24 +123,31 @@ Payload:
 Hint: only existing group will be linked.  
 Hint: if `password` field were not specified on edit system will keep old password.  
 Response: same payload without `password` field.  
-Errors: `USER_NOT_FOUND` if specified incorrect id.
+Errors: 
+ - `USER_NOT_FOUND` - specified incorrect id;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
 
 ### Delete user
 Method: `DELETE /api/user/:id`  
 Path varialbes: `:id` as id of user to delete.  
 Response: raw status code 200.  
-Errors: `USER_NOT_FOUND` if specified incorrect id.
+Errors: 
+ - `USER_NOT_FOUND` - specified incorrect id;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
 
 ### Get users page
 Method: `GET /api/user`  
 Params: see query params for paginated API above.  
 Response: see example of response above.
+Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Get user by id
 Method: `GET /api/user/:id`  
 Path varialbes: `:id` as id of user to get.   
 Response: see example of user model above.  
-Errors: `USER_NOT_FOUND` if specified incorrect id.
+Errors: 
+ - `USER_NOT_FOUND` - specified incorrect id;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
 
 ## Groups
 
@@ -153,6 +161,7 @@ Payload:
 }
 ```
 Response: same payload with initiated `id`.
+Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Edit group
 Method: `PUT /api/group`  
@@ -165,23 +174,29 @@ Payload:
 }
 ```
 Response: same payload.  
+Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Delete group
 Method: `DELETE /api/group/:id`  
 Path varialbes: `:id` as id of group to delete.  
 Response: raw status code 200.  
-Errors: `GROUP_NOT_FOUND` if specified incorrect id.
+Errors: 
+ - `GROUP_NOT_FOUND` - specified incorrect id;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
 
 ### Get groups page
 Method: `GET /api/group`  
 Params: see query params for paginated API above.  
 Response: see example of response above.
+Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Get group by id
 Method: `GET /api/group/:id`  
 Path varialbes: `:id` as id of group to get.  
 Response: see example of group model above.  
-Errors: `GROUP_NOT_FOUND` if specified incorrect id.
+Errors: 
+ - `GROUP_NOT_FOUND` - specified incorrect id;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
 
 ## Directories
 
@@ -435,6 +450,7 @@ Response:
    }
 ]
 ```
+Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Create/update scheme
 Method: `POST /api/io/scheme`  
@@ -452,6 +468,7 @@ Payload:
 }
 ```
 Response: same scheme payload.
+Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Get schemes
 Method: `GET /api/io/scheme`
@@ -466,6 +483,7 @@ Response:
    }
 ]
 ```
+Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 
 ### Get scheme with config
 Method: `GET /api/io/scheme/:type/:protocol/:name`  
@@ -483,13 +501,17 @@ Response:
    }
 }
 ```
-Errors: `IO_SCHEME_NOT_FOUND` if scheme doesn't exist.
+Errors: 
+ - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
 
 ### Delete scheme
 Method: `DELETE /api/io/scheme/:type/:protocol/:name`  
 Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
 Response: raw status code 200.
-Errors: `IO_SCHEME_NOT_FOUND` if scheme doesn't exist.
+Errors: 
+ - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
 
 ### Assign export scheme to directory
 Method: `POST /api/io/export/scheme/:protocol/:name/assign/:dir`  
@@ -498,3 +520,4 @@ Response: raw status code 200.
 Errors: 
  - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
  - `DIRECTORY_NOT_FOUND` - specified directory doesn't exist;
+- `ACCESS_DENIED` - user doesn't belongs to admin group;
