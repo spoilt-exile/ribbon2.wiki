@@ -241,6 +241,32 @@ Errors:
  - `DIRECTORY_NOT_FOUND` - specified incorrect full name;
  - `ACCESS_DENIED` - user doesn't have permission to delete directory;
 
+### Get directory access permissions
+Method: `GET /api/directory/access/permission`  
+Response:
+```java
+[
+    {
+        "tag": "directory",
+        "key": "canCreateDir",
+        "description": "Allows user to create child directory",
+        "defaultValue": false
+    },
+    {
+        "tag": "directory",
+        "key": "canUpdateDir",
+        "description": "Allows user to update current or child directory",
+        "defaultValue": false
+    },
+    {
+        "tag": "directory",
+        "key": "canEditDirAccess",
+        "description": "Allows user to change access control list on directory",
+        "defaultValue": false
+    }
+]
+```
+
 ### Edit directory access
 Method: `POST /api/directory/access/:path`  
 Path varialbes: `:path` as full name of directory to edit.  
