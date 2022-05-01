@@ -242,7 +242,7 @@ Errors:
  - `ACCESS_DENIED` - user doesn't have permission to delete directory;
 
 ### Get directory access permissions
-Method: `GET /api/directory/access/permission`  
+Method: `GET /api/directory/access/permission/all`  
 Response:
 ```java
 [
@@ -432,6 +432,34 @@ Errors:
  - `MESSAGE_NOT_FOUND` - specified incorrect uid;
  - `ACCESS_DENIED` - user doesn't have permission to create message on one of the directories;
 
+### Get message property types
+Method: `GET /api/message/property/all`  
+Response:
+```java
+[
+    {
+        "tag": "message",
+        "type": "URGENT",
+        "description": "Urgent message mark."
+    },
+    {
+        "tag": "message",
+        "type": "MARK",
+        "description": "User note or comment."
+    },
+    {
+        "tag": "message",
+        "type": "COPYRIGHT",
+        "description": "Copyright on message content."
+    },
+    {
+        "tag": "message",
+        "type": "RELOCATED",
+        "description": "Relocated from directory."
+    }
+]
+```
+ 
 ### Add message property
 Method: `POST /api/message/property/:uid`  
 Payload: 
