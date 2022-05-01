@@ -21,12 +21,14 @@ Following table displays connection between REST API calls and internal message 
 |`DELETE /api/directory/:path`|`Ribbon.Global.DeleteDirectory`|Delete directory|`DIRECTORY`|`Ribbon.Global.Notification.DirectoryDeleted`|
 |`GET /api/directory`|`Ribbon.Global.GetDirectoryAll`|Get directories paged|`DIRECTORY`|-|
 |`GET /api/directory/:path`|`Ribbon.Global.GetDirectoryByPath`|Get directory by path|`DIRECTORY`|-|
+|`GET /api/directory/access/permission/all`|`Ribbon.Global.GetPermissions`|Get all permissions|`DIRECTORY`|-|
 |`POST /api/directory/access/:path`|`Ribbon.Global.EditDirectoryAccess`|Edit directory access for user/groups|`DIRECTORY`|-|
 |`POST /api/message`|`Ribbon.Global.CreateMessage`|Create message|`MESSAGE`|`Ribbon.Global.Notification.MessageCreated`|
 |`PUT /api/message`|`Ribbon.Global.UpdateMessage`|Update message|`MESSAGE`|`Ribbon.Global.Notification.MessageUpdated`|
 |`DELETE /api/message/:uid`|`Ribbon.Global.DeleteMessage`|Delete message|`MESSAGE`|`Ribbon.Global.Notification.MessageDeleted`|
 |`GET /api/message`|`Ribbon.Global.GetMessageAll`|Get messages paged (without content)|`MESSAGE`|-|
 |`GET /api/message`|`Ribbon.Global.GetMessageByUid`|Get message by uid|`MESSAGE`|-|
+|`GET /api/message/property/all`|`Ribbon.Global.GetProperties`|Get all property types|`MESSAGE`|-|
 |`POST /api/message/property/:uid`|`Ribbon.Global.AddMessageProperty`|Add property to the message|`MESSAGE`|-|
 |`POST /api/io/scheme`|`Ribbon.IO.SaveScheme.$type.$protocol`|Save IO scheme|`EXCHANGER`|-|
 |`GET /api/io/scheme/:type/:protocol/:name`|`Ribbon.IO.GetScheme.$type.$protocol`|Get IO scheme with config|`EXCHANGER`|-|
