@@ -39,8 +39,8 @@ Example:
 ```
 
 List of params:
-* `exchanger.enablePermissionCaching` - flag to enable permission caching. By enabling this mode system will cache success checks of permissions from directory module in order to reduce inter module comminications;
-* `exchanger.permissionCacheExpiry` - period of cache validity in minutes. WARNING: in case of rapid access edit it will result delay in applying changes;
+* `exchanger.enablePermissionCaching` - flag to enable permission caching. By enabling this mode system will cache success checks of permissions from directory module in order to reduce inter module comminications. Can be overriden by `EXCHANGER_ENABLE_PERMISSION_CACHIMG` variable;
+* `exchanger.permissionCacheExpiry` - period of cache validity in minutes. WARNING: in case of rapid access edit it will result delay in applying changes. Can be overriden by `EXCHANGER_PERMISSION_CACHE_EXPIRY` variable;
 * `exchanger.importPermissions` - list of permissions required for import;
 * `exchanger.exportPermissions` - list of permissions required for export;
 * `exchanger.type` - type of the IO operation for current exchanger instance: `IMPORT` or `EXPORT`. Can be overriden by `EXCHANGER_TYPE` variable;

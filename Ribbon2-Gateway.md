@@ -29,15 +29,13 @@ Example:
 By now each param is required.
 
 List of params:
- - `http.port` - port for HTTP server;
- - `http.url` - url of this server from outside (not used);
- - `http.authType` - type of auth for request. By now only `HEADER` supported;
- - `http.authTokenName` - name of the auth header;
- - `http.authTokenSecret` - secret for signing JWT token;
- - `http.authTokenValidDays` - default validity period of token in days;
- - `db.*` - self-explainatory database settings. Settings can be override by following variables: `DB_JDBC_URL`, `DB_USERNAME` and `DB_PASSWORD`;
-
-Setting for database can be overriden by environment variables: `DB_JDBC_URL`, `DB_USERNAME`, `DB_PASSWORD`.
+ - `http.port` - port for HTTP server (can be overridden by `HTTP_PORT` env variable);
+ - `http.url` - url of this server from outside (not used, can be overridden by `HTTP_URL` env variable);
+ - `http.authType` - type of auth for request. By now only `HEADER` supported (can be overridden by `HTTP_AUTH_TYPE` env variable);
+ - `http.authTokenName` - name of the auth header (can be overridden by `HTTP_AUTH_TOKEN_NAME` env variable);
+ - `http.authTokenSecret` - secret for signing JWT token (can be overridden by `HTTP_AUTH_TOKEN_SECRET` env variable);
+ - `http.authTokenValidDays` - default validity period of token in days (can be overridden by `HTTP_AUTH_TOKEN_VALID_DAYS` env variable);
+ - `db.*` - self-explainatory database settings. Settings can be overridden by following variables: `DB_JDBC_URL`, `DB_USERNAME` and `DB_PASSWORD`;
 
 ## Startup
 
