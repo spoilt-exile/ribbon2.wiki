@@ -14,3 +14,7 @@ Normal user should be able to browse tree of directories along with messages (if
 
 Admin console provides basic admin UI with access to editing user/groups and viewing alerts from the system.
 
+## Config
+
+To connect UI to the gateway use param `GATEWAY_URL` with gateway url as value (including port).
+
