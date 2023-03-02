@@ -267,6 +267,66 @@ Response:
 ]
 ```
 
+### Get all directories permissions
+Method: `GET /api/directory/access/permission/all`  
+Response: 
+```java
+[
+    {
+        "key": "canCreateMessage",
+        "description": "Allows user to create message",
+        "defaultValue": false,
+        "tag": "message"
+    },
+    {
+        "key": "canReadMessage",
+        "description": "Allows user to read message",
+        "defaultValue": true,
+        "tag": "message"
+    }
+]
+```
+
+### Get directory access
+Method: `GET /api/directory/access/:path`  
+Path variables: `:path` as full name of directory to get access from.  
+Restrictions: user should have permission `canEditAccessDir` on current directory.  
+Response:
+```java
+[
+   {
+      "name": "user",
+      "type": "USER",
+      "permissions": [
+         "canCreateDir": true,
+         "canUpdateDir": true,
+         "canDeleteDir": false
+      ]
+   },
+   {
+      "name": "UserGroup",
+      "type": "GROUP",
+      "permissions": [
+         "canCreateDir": true,
+         "canUpdateDir": false,
+         "canDeleteDir": false
+      ]
+   },
+   {
+      "name": null,
+      "type": "ALL",
+      "permissions": [
+         "canCreateDir": false,
+         "canUpdateDir": false,
+         "canDeleteDir": false
+      ]
+   }
+]
+```
+Errors: 
+ - `DIRECTORY_NOT_FOUND` - specified incorrect path;
+ - `ACCESS_DENIED` - user doesn't have permission to edit directory access;
+
 ### Edit directory access
 Method: `POST /api/directory/access/:path`  
 Path varialbes: `:path` as full name of directory to edit.  
@@ -311,6 +371,29 @@ Errors:
  - `PERMISSION_NOT_FOUND` - specified permission not present;
  - `PERMISSION_VALIDATION_FAILED` - input data of request is incorrect;
  - `ACCESS_DENIED` - user doesn't have permission to edit directory access;
+ 
+### Get permission availabie to current user by directory
+Method: `GET /api/directory/access/permission/current/:path`  
+Path variables: `:path` as full name of directory to get permissions.  
+Hint: if specified directory doesn't contain any access entries, parent directory will be checked.  
+Response: 
+```java
+[
+    "canCreateDir",
+    "canCreateMessage"
+]
+```
+Errors: 
+ - `DIRECTORY_NOT_FOUND` - specified incorrect path;
+ - `USER_NOT_FOUND` - specified user not present;
+
+### Get directories by permission for current user
+Method: `GET /api/directory/permission/:permission`  
+Path variables: `:permission` as name of permission to check access to.  
+Response: see example of respose above.  
+Errors: 
+ - `USER_NOT_FOUND` - specified user not present;
+ - `PERMISSION_NOT_FOUND` - specified permission not present;
 
 ### Get directories page
 Method: `GET /api/direcotry`  
@@ -566,6 +649,11 @@ Response: raw status code 200.
 Errors: 
  - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
  - `ACCESS_DENIED` - user doesn't belongs to admin group;
+ 
+### Get export schemes by directory
+Method: `GET /api/io/export/scheme/:dirName`  
+Path variables: `:dirName` as directory name;  
+Response: see example above in getting list of schemes;
 
 ### Assign export scheme to directory
 Method: `POST /api/io/export/scheme/:protocol/:name/assign/:dir`  
@@ -574,4 +662,13 @@ Response: raw status code 200.
 Errors: 
  - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
  - `DIRECTORY_NOT_FOUND` - specified directory doesn't exist;
-- `ACCESS_DENIED` - user doesn't belongs to admin group;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
+
+### Dismiss export scheme from directory
+Method: `DELETE /api/io/export/scheme/:protocol/:name/dismiss/:dir`  
+Path variables: `:protocol` as protocol of scheme, `:name` as name of scheme and `:dir` as name of directory dismiss from;  
+Response: raw status code 200.  
+Errors: 
+ - `IO_SCHEME_NOT_FOUND` - scheme doesn't exist;
+ - `DIRECTORY_NOT_FOUND` - specified directory doesn't exist;
+ - `ACCESS_DENIED` - user doesn't belongs to admin group;
