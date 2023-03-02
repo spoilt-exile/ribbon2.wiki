@@ -56,7 +56,7 @@ where:
  - `config` - config of scheme. Should contain all keys from `requiredConfigKeys` on registration. Also it can contain several general config keys like: 
      - `generalTimeout` - timeout for import queue before another attempt;
      - `generalDirectory` - name of directory to add message to on import. Can be overriden by import module logic;
-     - `generalPostExceptionDirectory` - name of the directory to post there stacktraces of the exceptions during IO operations. Useful for debug;
+     - `generalTemplate` - template for formatting export message (optional);
 
 All messaged topics for scheme operations should be specific for type of module and protocol.
 
@@ -71,6 +71,42 @@ In general import routine should run in cycle and sleep for timeout period befor
 ## Export process
 
 In opposite to import export will work around notifications. Export engine should check if message directories listed in export directory list. Then exporter will launch process of export scheme by scheme. After completion exporter will mark messages by properties (TBD) and call message module to do the same.
+
+For additional formatting of message new feature were introduced: export message templates. Export engine now supports Freemarker templates in scheme config. Template can defined by config key `generalTemplate` and should be properly escaped for json string.
+
+List of available params for templating:
+ - `${message}` - exported message (see `MessageModel` class);
+ - `${copyright}` - copyright extracted from message properties (always available or equals to `createdBy` in message);
+ - `${exportDate}` - date and time when message gets to export queue;
+ - `${exportDirectory}` - name of directory from which message is exported;
+ - `${exportScheme}` - name of scheme which initiated export;
+ - `${exportSchemeProtocol}` - name of export protocol;
+
+Example of export template:
+```
+UID: ${message.uid}
+HEADER: ${message.header}
+TAGS: ${message.tags?join("-")?upper_case}
+
+${message.content}
+
+${(exportDate).format('yyyy-MM-dd HH:mm:ss')}         ${copyright}
+${exportDirectory}    ${exportSchemeProtocol}
+```
+
+Processed message: 
+```
+UID: 28969eab-f9f8-4d1d-9028-a464ef623740
+HEADER: Test header
+TAGS: RIBBON-SYSTEM-TEST-EXPORT
+
+This is basic content of test message.
+
+Message will be exported.
+
+2022-02-24 05:00:00         Ukrinform
+System.Test    test
+```
 
 ## Scaling IO
 
