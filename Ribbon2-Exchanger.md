@@ -27,7 +27,13 @@ Example:
             }
         ],
         "type": "IMPORT",
-        "moduleClass": "tk.freaxsoftware.ribbon2.io.importer.plain.PlainImporter"
+        "moduleClass": "tk.freaxsoftware.ribbon2.io.importer.plain.PlainImporter",
+        "importConfig": {
+            "threadPoolSize": 10
+        },
+        "exportConfig": {
+            "queuePeriod": 120
+        }
     },
     "db": {
         "jdbcUrl": "jdbc:postgresql://localhost:5432/ribbon2-exchange",
@@ -45,6 +51,8 @@ List of params:
 * `exchanger.exportPermissions` - list of permissions required for export;
 * `exchanger.type` - type of the IO operation for current exchanger instance: `IMPORT` or `EXPORT`. Can be overriden by `EXCHANGER_TYPE` variable;
 * `exchanger.moduleClass` - full name of module class to launch (see IO module page). Can be overriden by `EXCHANGER_CLASS` variable;
+* `exchanger.importConfig.threadPoolSize` - size of internal thread pool for image importing. Can be overriden by `EXCHANGER_IMPORT_THREAD_POOL_SIZE` variable;
+* `exchanger.exportConfig.queuePeriod` - scan period for export message queue in seconds. Can be overriden by `EXCHANGER_EXPORT_QUEUE_PERIOD` variable;
 * `db.*` - self-explainatory database settings. Settings can be override by following variables: `DB_JDBC_URL`, `DB_USERNAME` and `DB_PASSWORD`;
 
 ## Startup
