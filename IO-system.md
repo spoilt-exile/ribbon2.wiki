@@ -70,7 +70,11 @@ In general import routine should run in cycle and sleep for timeout period befor
 
 ## Export process
 
-In opposite to import export will work around notifications. Export engine should check if message directories listed in export directory list. Then exporter will launch process of export scheme by scheme. After completion exporter will mark messages by properties (TBD) and call message module to do the same.
+In opposite to import export will work around notifications. Export engine should check if message directories listed in export directory list. Then exporter will place message to queue and save to database. Separate job scans queue and finds messages passed release date and exports them.
+
+Release date and time of the message can be adjusted by using `EMBARGO` message property. It allows to specify time and date in property value as string in format ISO-8601 `YYYY-MM-DDThh:mm:ss±hh:mm`. For example: `2023-03-05T01:20:00+02:00`. By default or in case if embargo property value can't be parsed as date current date and time will be used during placing message in queue. So it will be exported on very next queue scan.
+
+After completion exporter will mark messages by properties and call message module to do the same.
 
 For additional formatting of message new feature were introduced: export message templates. Export engine now supports Freemarker templates in scheme config. Template can defined by config key `generalTemplate` and should be properly escaped for json string.
 

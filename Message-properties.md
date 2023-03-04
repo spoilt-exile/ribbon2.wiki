@@ -20,11 +20,9 @@ Content of the property can be any string or even serialized json.
 Proposed types of the properties:
  - `URGENT` - property with null content for urgent messages;
  - `MARK` - user marking on message;
- - `EMBARGO` - property with null contnet for messages which shouldn't be exported from the system;
+ - `EMBARGO` - property with date and time for message to be exported. Uses ISO-8601 `YYYY-MM-DDThh:mm:ss±hh:mm` format;
  - `COPYRIGHT` - property with description of copyright for the message;
  - `RELOCATED` - property contains old directory which was deleted and message has to be relocated;
- - `IMPORTED` - property contains name of import scheme which imported this message;
- - `EXPORTED` - property contains name of export schame which exported this message;
 
 ## Workflow
 
