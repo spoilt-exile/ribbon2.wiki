@@ -20,7 +20,11 @@ Register message payload:
    "type": "IMPORT",
    "protocol": "mail",
    "requiredConfigKeys": ["mailHost", "mailUsername", "mailPassword"...],
-   "schemes": ["agency-mail"]
+   "schemes": [
+      "agency-mail": {
+         "status": "OK"
+      }
+   ]
 }
 ```
 
@@ -57,6 +61,7 @@ where:
      - `generalTimeout` - timeout for import queue before another attempt;
      - `generalDirectory` - name of directory to add message to on import. Can be overriden by import module logic;
      - `generalTemplate` - template for formatting export message (optional);
+     - `generalErrorHandling` - strategy for error hanlding durin IO: `RAISE_ADM_ERROR` - notify system and admin by updating state of scheme and sending service message; `RAISE_ERROR` - notify system and update state without sending any messages; `DROP_ERROR` - don't notify system or admin (see chapter below);
 
 All messaged topics for scheme operations should be specific for type of module and protocol.
 
@@ -111,6 +116,29 @@ Message will be exported.
 2022-02-24 05:00:00         Ukrinform
 System.Test    test
 ```
+
+## Error handling
+
+Import and export can produce numerous errors which can silently corrupt communication between system and outer world. In order to notify admins and other personel all IO modules will also constains status linked to schemes. Additional meassure for notifications: releasing service messages to system.
+
+All status data should be saved in runtime and shouldn't be saved in db along with scheme. Status contains enumeration: `OK` and `ERROR` also with string description of an error. Status date should be contained on gateway and IO module instance and synced via message `Ribbon.IO.SchemeStatusUpdate` with following payload:
+
+```java
+[
+   {
+      "id": "import:mail",
+      "type": "IMPORT",
+      "protocol": "mail",
+      "scheme": "agency-mail",
+      "status": "ERROR",
+      "errorDescription": "Unable to connect to mail server."
+   }
+]
+```
+
+Releasing service messages to system should be enabled only for crucial IO streams. Directory for service messages can be defined by exchanger unit config and can't be overriden.
+
+Gateway should run watchdog thread to ensure none of registered IO modules disconnections. If disonnected module had schemes with error handling strategy `RAISE_ADM_ERROR` it should release message by itself.
 
 ## Scaling IO
 
