@@ -65,4 +65,4 @@ Certain modules can invoke inter module call. Each inter module activity listed 
 |`EXCHANGER`|`Ribbon.Property.Register`|Async|`MESSAGE`|Register IO property accroding to type and protocol|
 |`EXCHANGER`|`Ribbon.Global.CreateMessage`|Sync|`MESSAGE`|Create message during import|
 |`EXCHANGER`|`Ribbon.Global.AddMessageProperty`|Async|`MESSAGE`|Add property to exported message|
-|`EXCHANGER`|`Ribbon.IO.SchemeStatusUpdated`|Asybc|`GATEWAY`|Sync scheme current status|
+|`EXCHANGER`|`Ribbon.IO.SchemeStatusUpdated`|Async|`GATEWAY`|Sync scheme current status|
