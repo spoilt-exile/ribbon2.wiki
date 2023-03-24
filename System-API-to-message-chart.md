@@ -61,8 +61,10 @@ Certain modules can invoke inter module call. Each inter module activity listed 
 |---------------|------------|------|--------------------|-------------|
 |`MESSAGE`,`EXCHANGER`|`Ribbon.Global.InitPermissions`|Async|`DIRECTORY`|Init messages permissions on directories module|
 |`MESSAGE`,`EXCHANGER`|`Ribbon.Global.CheckDirectoryAccess`|Sync|`DIRECTORY`|Checking access by permission on directories|
+|`MESSAGE`,`EXCHANGER`|`Ribbon.Global.GetDirectoryAll`|Sync|`DIRECTORY`|Sync list of directories on startup|
 |`EXCHANGER`|`Ribbon.IO.Register`|Async|`GATEWAY`|Register IO module on gateway|
 |`EXCHANGER`|`Ribbon.Property.Register`|Async|`MESSAGE`|Register IO property accroding to type and protocol|
-|`EXCHANGER`|`Ribbon.Global.CreateMessage`|Sync|`MESSAGE`|Create message during import|
+|`EXCHANGER`|`Ribbon.Global.CreateMessage`|Sync|`MESSAGE`|Create message during import or send system error|
 |`EXCHANGER`|`Ribbon.Global.AddMessageProperty`|Async|`MESSAGE`|Add property to exported message|
 |`EXCHANGER`|`Ribbon.IO.SchemeStatusUpdated`|Async|`GATEWAY`|Sync scheme current status|
+|`EXCHANGER`|`Ribbon.Global.GetErrorDirectory`|Sync|`DIRECTORY`|Get name of error directory in system|

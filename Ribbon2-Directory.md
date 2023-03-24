@@ -42,7 +42,8 @@ Example:
                 "description": "Allows user to change access control list on directory",
                 "defaultValue": false
             }
-        ]
+        ],
+        "errorDir": "System.Error"
     },
     "db": {
         "jdbcUrl": "jdbc:postgresql://localhost:5432/ribbon2-directory",
@@ -55,6 +56,7 @@ Example:
 List of params:
  - `directory.createDirs` - array of the dirs which should be created on first startup (can be overridden by `DIRECTORY_CREATE_DIRS` env variable);
  - `directory.permissions` - list of the permissions which should be created for proper work of the module. Other modules can create on directory module it's own permissions by calling `Ribbon.Global.InitPermissions`;
+ - `directory.errorDir` - directory assigned to accept reports of system errors on other units (can be overridden by `DIRECTORY_ERROR_DIR` env variable). Specified directory must be preseint in db or defined in `directory.createDirs` config;
  - `db.*` - self-explainatory database settings. Settings can be overridden by following variables: `DB_JDBC_URL`, `DB_USERNAME` and `DB_PASSWORD`;
 
 ## Startup
