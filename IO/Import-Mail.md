@@ -7,6 +7,20 @@ IO module designed to import mail messages. Module can be configured to delete m
 **Protocol**: `mail`  
 **Module class**: `tk.freaxsoftware.ribbon2.io.importer.plain.MailImporter`  
 
+## Usage
+
+Spin up system with import mail instance of exchanger. Add scheme for importing mails. Compose email (preferably plain text) and send to import email address. Your address should be included in `mailReadFromList`.  Wait response if `mailSendReportBack` is enabled and sender section is configured.
+
+To specify directory in mail `mailDirectoryList` should contain list of directories. You can specify directory only from that list. To specify directories mail should start from symbol `+`. Example:
+
+```
++System.Test,System.Email
+
+This is test message with specified directories by mail.
+```
+
+Header with directories will be removed from message content on import along with content trimming.
+
 ## Configuration
 
 Following config params required for this IO module:
