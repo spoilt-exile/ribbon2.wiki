@@ -5,10 +5,10 @@ Allow mark any message by property with type. This type describes on itself purp
 ## Structure
 
 Property data structure:
-```java
+```json
 {
    "type": "MARK",
-   "uid": "cc275807-ad65-4830-bbc6-1cdc1cb4388e"
+   "uid": "cc275807-ad65-4830-bbc6-1cdc1cb4388e",
    "createdBy": "user",
    "created": "2020-06-06T00:00:00Z",
    "content": "User noted this message"
@@ -33,7 +33,7 @@ Properties also can edited on message update but in this case notification will 
 ## Register
 
 All message properties type should be registered on message module by topic `Ribbon.Property.Register` with folowing payload:
-```java
+```json
 {
    "tag": "import"
    "propertyTypes" [

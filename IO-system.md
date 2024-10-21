@@ -14,17 +14,17 @@ All importers/exporters should be registered in gateway module. It will be done 
 
 Register topic: `Ribbon.IO.Register`  
 Register message payload:
-```java
+```json
 {
    "id": "import:mail",
    "type": "IMPORT",
    "protocol": "mail",
    "requiredConfigKeys": ["mailHost", "mailUsername", "mailPassword"...],
-   "schemes": [
+   "schemes": {
       "agency-mail": {
          "status": "OK"
       }
-   ]
+   }
 }
 ```
 
@@ -36,7 +36,7 @@ Applied config on import or export protocol called scheme. All scheme method wil
 
 Scheme push topic: `Ribbon.IO.SaveScheme.$type.$protocol`  
 Scheme save payload:
-```java
+```json
 {
    "name": "agency-mail",
    "id": "import:mail",
@@ -123,7 +123,7 @@ Import and export can produce numerous errors which can silently corrupt communi
 
 All status data should be saved in runtime and shouldn't be saved in db along with scheme. Status contains enumeration: `OK` and `ERROR` also with string description of an error. Status date should be contained on gateway and IO module instance and synced via message `Ribbon.IO.SchemeStatusUpdate` with following payload:
 
-```java
+```json
 [
    {
       "id": "import:mail",

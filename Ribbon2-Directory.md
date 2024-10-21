@@ -7,7 +7,7 @@ Directory keeps it's own copy of user/group structure for validating access cont
 ## Configuration
 
 Example:
-```java
+```json
 {
     "directory": {
         "createDirs": [

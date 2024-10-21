@@ -7,7 +7,7 @@ Gateway by now is only central node for messages.
 ## Configuration
 
 Example:
-```java
+```json
 {
     "http": {
         "port": 9000,

@@ -13,7 +13,7 @@ Any paginated API method supports following query params:
  - `direction` - direction of sorting on order by. Defaul value `ASC`;
 
 Example of paginated response:
-```java
+```json
 {
     "content": [...],
     "totalCount": 1000
@@ -21,7 +21,7 @@ Example of paginated response:
 ```
 
 Error response format:
-```java
+```json
 {
     "code": "ACCESS_DENIED",
     "message": "Access denied for directory 'System.Test'"
@@ -61,13 +61,13 @@ Use received token in `x-ribbon2-auth` (name of header can be override by config
 ### Get current account
 Method: `GET {apiUrl}/api/account`  
 Response:
-```java
+```json
 {
-    "id": 1
+    "id": 1,
     "login": "user",
     "firstName": "Test",
     "lastName": "User",
-    "description": "Normal user"
+    "description": "Normal user",
     "email": "user@example.com",
     "enabled": true,
     "groups": [
@@ -82,13 +82,13 @@ Response:
 ### Create user
 Method: `POST /api/user`  
 Payload: 
-```java
+```json
 {
     "login": "user",
-    "password": "RawPassword"
+    "password": "RawPassword",
     "firstName": "Test",
     "lastName": "User",
-    "description": "Normal user"
+    "description": "Normal user",
     "email": "user@example.com",
     "enabled": true,
     "groups": [
@@ -104,14 +104,14 @@ Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 ### Edit user
 Method: `PUT /api/user`  
 Payload: 
-```java
+```json
 {
     "id": "100",
     "login": "user",
-    "password": "NewRawPassword"
+    "password": "NewRawPassword",
     "firstName": "Test",
     "lastName": "User",
-    "description": "Normal user"
+    "description": "Normal user",
     "email": "user@example.com",
     "enabled": true,
     "groups": [
@@ -154,7 +154,7 @@ Errors:
 ### Create group
 Method: `POST /api/group`  
 Payload: 
-```java
+```json
 {
     "name": "UserGroup",
     "description": "Defaul user group"
@@ -166,9 +166,9 @@ Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 ### Edit group
 Method: `PUT /api/group`  
 Payload: 
-```java
+```json
 {
-    "id": "101"
+    "id": "101",
     "name": "UserGroup",
     "description": "Defaul user group, edited"
 }
@@ -204,7 +204,7 @@ Errors:
 Method: `POST /api/directory`  
 Restrictions: user should have permission `canCreateDir` on parent directory.  
 Payload: 
-```java
+```json
 {
     "fullName": "System.Test",
     "description": "Test directory"
@@ -218,9 +218,9 @@ Errors: `ACCESS_DENIED` if user doesn't have permission to create such directory
 Method: `PUT /api/direcotry`  
 Restrictions: user should have permission `canUpdateDir` on current directory.  
 Payload: 
-```java
+```json
 {
-    "id": "102"
+    "id": "102",
     "name": "Test",
     "fullName": "System.Test",
     "description": "Test directory, new description"
@@ -244,7 +244,7 @@ Errors:
 ### Get directory access permissions
 Method: `GET /api/directory/access/permission/all`  
 Response:
-```java
+```json
 [
     {
         "tag": "directory",
@@ -270,7 +270,7 @@ Response:
 ### Get all directories permissions
 Method: `GET /api/directory/access/permission/all`  
 Response: 
-```java
+```json
 [
     {
         "key": "canCreateMessage",
@@ -292,34 +292,34 @@ Method: `GET /api/directory/access/:path`
 Path variables: `:path` as full name of directory to get access from.  
 Restrictions: user should have permission `canEditAccessDir` on current directory.  
 Response:
-```java
+```json
 [
    {
       "name": "user",
       "type": "USER",
-      "permissions": [
+      "permissions": {
          "canCreateDir": true,
          "canUpdateDir": true,
          "canDeleteDir": false
-      ]
+      }
    },
    {
       "name": "UserGroup",
       "type": "GROUP",
-      "permissions": [
+      "permissions": {
          "canCreateDir": true,
          "canUpdateDir": false,
          "canDeleteDir": false
-      ]
+      }
    },
    {
       "name": null,
       "type": "ALL",
-      "permissions": [
+      "permissions": {
          "canCreateDir": false,
          "canUpdateDir": false,
          "canDeleteDir": false
-      ]
+      }
    }
 ]
 ```
@@ -332,34 +332,34 @@ Method: `POST /api/directory/access/:path`
 Path varialbes: `:path` as full name of directory to edit.  
 Restrictions: user should have permission `canEditAccessDir` on current directory.  
 Payload:
-```java
+```json
 [
    {
       "name": "user",
       "type": "USER",
-      "permissions": [
+      "permissions": {
          "canCreateDir": true,
          "canUpdateDir": true,
          "canDeleteDir": false
-      ]
+      }
    },
    {
       "name": "UserGroup",
       "type": "GROUP",
-      "permissions": [
+      "permissions": {
          "canCreateDir": true,
          "canUpdateDir": false,
          "canDeleteDir": false
-      ]
+      }
    },
    {
       "name": null,
       "type": "ALL",
-      "permissions": [
+      "permissions": {
          "canCreateDir": false,
          "canUpdateDir": false,
          "canDeleteDir": false
-      ]
+      }
    }
 ]
 ```
@@ -377,7 +377,7 @@ Method: `GET /api/directory/access/permission/current/:path`
 Path variables: `:path` as full name of directory to get permissions.  
 Hint: if specified directory doesn't contain any access entries, parent directory will be checked.  
 Response: 
-```java
+```json
 [
     "canCreateDir",
     "canCreateMessage"
@@ -412,7 +412,7 @@ Errors: `DIRECTORY_NOT_FOUND` if specified incorrect path.
 Method: `POST /api/message`  
 Restrictions: user should have permission `canCreateMessage` on current directory.  
 Payload: 
-```java
+```json
 {
     "directories": ["System.Test"],
     "header": "New message",
@@ -430,7 +430,7 @@ Payload:
 Hint: message can be added to several directories. For each of specified directory permission check will be performed.  
 Hint: parent message can be specified by `parentUid` field value. Specified UID will be checked.  
 Response:
-```java
+```json
 {
     "id": 104,
     "uid": "b6dca352-184c-4afe-837f-8d33138d84e8",
@@ -462,7 +462,7 @@ Errors:
 Method: `PUT /api/message`  
 Restrictions: user should have permission `canUpdateMessage` on current directory.  
 Payload: 
-```java
+```json
 {
     "id": 104,
     "uid": "b6dca352-184c-4afe-837f-8d33138d84e8",
@@ -518,7 +518,7 @@ Errors:
 ### Get message property types
 Method: `GET /api/message/property/all`  
 Response:
-```java
+```json
 [
     {
         "tag": "message",
@@ -546,14 +546,14 @@ Response:
 ### Add message property
 Method: `POST /api/message/property/:uid`  
 Payload: 
-```java
+```json
 {
     "type": "MARK",
     "content": "Example text"
 }
 ```
 Response:
-```java
+```json
 {
     "uid": "d16108e4-76eb-44ba-b1b3-aecb78cba216",
     "createdBy": "user",
@@ -571,7 +571,7 @@ Errors:
 ### Get available protocols
 Method: `GET /api/io/protocol`  
 Response:  
-```java
+```json
 [
    {
       "id": "import:mail",
@@ -592,16 +592,16 @@ Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 ### Create/update scheme
 Method: `POST /api/io/scheme`  
 Payload: 
-```java
+```json
 {
    "id": "import:mail",
    "scheme": "import-gmail",
-   "config": [
+   "config": {
       "mailHost": "imap.gmail.com", 
       "mailUsername": "username", 
       "mailPassword": "password"
       ...
-   ]
+   }
 }
 ```
 Response: same scheme payload.  
@@ -610,7 +610,7 @@ Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 ### Get schemes
 Method: `GET /api/io/scheme`
 Response: 
-```java
+```json
 [
    {
       "id": "import:mail",
@@ -626,7 +626,7 @@ Errors: `ACCESS_DENIED` if user doesn't belongs to admin group.
 Method: `GET /api/io/scheme/:type/:protocol/:name`  
 Path variables: `:type` - as type of IO, `:protocol` as protocol of scheme and `:name` as name of scheme;  
 Response: 
-```java
+```json
 {
    "id": "import:mail",
    "scheme": "import-gmail",

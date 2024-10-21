@@ -7,7 +7,7 @@ Exchanger module keeps it's own copy of directories for additional validation.
 ## Configuration
 
 Example:
-```java
+```json
 {
     "exchanger": {
         "enablePermissionCaching": true,
